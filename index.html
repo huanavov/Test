@@ -3171,44 +3171,59 @@
                 </div>
             </div>
 
-            <!-- VIEW 3: Urban Groove Hotel -->
-            <div class="sheet-view" id="sheet-view-urbangroove" style="display:none;">
-                <div class="sheet-header" style="border-left-color: #7FA98B;">
+            <!-- VIEW 4: 天空膠囊列車 (Day 2) -->
+            <div class="sheet-view" id="sheet-view-skycapsule" style="display:none;">
+                <div class="sheet-header" style="border-left-color: #D97A6C;">
                     <div class="sheet-meta-row">
                         <div class="sheet-meta-left">
-                            <span class="sheet-cat-box" style="border-color:#7FA98B; color:#527D60; background:rgba(127,169,139,0.1);">HOTEL</span>
-                            <span class="sheet-time-label">住宿資訊 · 3晚</span>
+                            <span class="sheet-cat-box" style="border-color:#D97A6C; color:#B84A39; background:rgba(217,122,108,0.08);">TRANSPORT</span>
+                            <span class="sheet-time-label">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                11:00 ~ 11:30
+                            </span>
                         </div>
                         <button type="button" class="sheet-close-btn" onclick="closeBottomSheet()">✕</button>
                     </div>
-                    <div class="sheet-title">Busan Seomyeon Urban Groove Hotel</div>
-                    <div style="font-size:0.8rem; color:var(--ink-muted); margin-top:2px;">부산 서면 어반 그루브 호텔</div>
+                    <div class="sheet-title">天空膠囊列車（해운대 블루라인파크）</div>
                 </div>
 
                 <div class="sheet-scroll-body">
                     <div class="sheet-ticket-card sheet-stagger-item">
-                        <div class="sheet-ticket-section" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-                            <div style="border-right:1px solid #F2EDE4; padding-right:10px;">
-                                <div class="sheet-ticket-label">入住日期 (CHECK-IN)</div>
-                                <div class="sheet-ticket-val" style="font-size:0.86rem;">2027年1月15日 (五)</div>
-                                <div style="font-size:0.75rem; color:var(--ink-muted); font-weight:600; margin-top:2px;">下午 5:00 後</div>
+                        <div class="sheet-ticket-section">
+                            <div>
+                                <div class="sheet-ticket-label">BOARDING DATE & SESSION</div>
+                                <div class="sheet-ticket-val">2027年1月14日（週四）第六場</div>
                             </div>
-                            <div style="padding-left:4px;">
-                                <div class="sheet-ticket-label">退房日期 (CHECK-OUT)</div>
-                                <div class="sheet-ticket-val" style="font-size:0.86rem;">2027年1月18日 (一)</div>
-                                <div style="font-size:0.75rem; color:var(--primary-coral); font-weight:700; margin-top:2px;">中午 12:00 前</div>
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D97A6C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="3" width="16" height="16" rx="3"/>
+                                <path d="M4 11h16M12 3v8M8 19l-2 3M16 19l2 3"/>
+                            </svg>
+                        </div>
+                        <div class="sheet-ticket-section">
+                            <div>
+                                <div class="sheet-ticket-label">BOARDING TIME</div>
+                                <div class="sheet-ticket-val" style="color: var(--primary-coral);">乘車時間：11:00 ~ 11:30</div>
                             </div>
                         </div>
-                        <div class="sheet-ticket-section" style="display:block;">
-                            <div class="sheet-ticket-label">ADDRESS (韓文 / 英文地址)</div>
-                            <div class="sheet-ticket-val" id="sheetAddrUG" style="font-size:0.84rem; line-height:1.45; margin-top:4px;">부산광역시 부산진구 황령대로17번길 18, 부산, 대한민국, 47353</div>
-                            <div style="font-size:0.76rem; color:var(--ink-muted); margin-top:4px; line-height:1.4;">18, Hwangnyeong-daero 17beon-gil, Busanjin-gu, 釜山, 韓國, 47353</div>
-                            <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
-                                <button type="button" class="btn-copy-addr" onclick="copyText('sheetAddrUG')">複製韓文地址</button>
-                                <a href="https://naver.me/xUZ2MLSG" target="_blank" style="background:#F2EDE4; color:var(--ink-color); text-decoration:none; padding:6px 14px; border-radius:8px; font-size:0.75rem; font-weight:600;">開啟 Naver Map 導航 🔗</a>
+                        <div class="sheet-ticket-section">
+                            <div>
+                                <div class="sheet-ticket-label">TICKET TYPE & ROUTE</div>
+                                <div class="sheet-ticket-val">天空膠囊單程票（3人票）</div>
+                                <div style="font-size:0.8rem; color:var(--ink-muted); font-weight:600; margin-top:3px;">從 尾浦 出發 ➔ 往 青沙浦 方向</div>
                             </div>
                         </div>
-                        <div class="sheet-ticket-footer">SEOMYEON · URBAN GROOVE HOTEL</div>
+                        <div class="sheet-ticket-footer">미포 (MIPO) ➔ 청사포 (CHEONGSAPO)</div>
+                    </div>
+
+                    <div class="sheet-stagger-item" style="margin-bottom: 18px;">
+                        <a href="https://tket.me/je8hFq7" target="_blank" rel="noopener noreferrer" style="display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:46px; background:var(--primary-coral); color:#FFFFFF; text-decoration:none; border-radius:12px; font-weight:700; font-size:0.9rem; letter-spacing:0.8px; box-shadow:0 4px 14px rgba(217, 122, 108, 0.32);">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+                                <path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>
+                            </svg>
+                            <span>開啟電子訂單憑證 (tket.me)</span>
+                            <span style="font-size:0.82rem; opacity:0.9;">↗</span>
+                        </a>
                     </div>
 
                     <div class="sheet-subhead sheet-stagger-item">
@@ -3217,13 +3232,14 @@
                         </svg>
                         會話 (POINT & SPEAK)
                     </div>
-                    <div class="point-speak-card sheet-stagger-item" style="cursor:pointer;" onclick="openFlashcard('서면 어반그루브호텔로 가주세요', '(請載我到西面 Urban Groove 飯店)')">
-                        <span class="ps-zh">請載我到西面 Urban Groove 飯店</span>
-                        <span class="ps-kr">서면 어반그루브호텔로 가주세요</span>
+
+                    <div class="point-speak-card sheet-stagger-item" style="cursor:pointer;" onclick="openFlashcard('스카이캡슐 11시 예약했습니다. 세 명이에요.', '(我們預約了11點的天空膠囊，總共三位)')">
+                        <span class="ps-zh">預約了 11 點天空膠囊，三位</span>
+                        <span class="ps-kr">스카이캡슐 11시 예약했습니다. 세 명이에요.</span>
                     </div>
-                    <div class="point-speak-card sheet-stagger-item" style="cursor:pointer;" onclick="openFlashcard('체크인 부탁합니다', '(我要辦理入住 Check-in)')">
-                        <span class="ps-zh">我要辦理入住 (Check-in)</span>
-                        <span class="ps-kr">체크인 부탁합니다</span>
+                    <div class="point-speak-card sheet-stagger-item" style="cursor:pointer;" onclick="openFlashcard('미포 정거장 어디에 있어요?', '(請問尾浦乘車處在哪裡？)')">
+                        <span class="ps-zh">請問尾浦乘車處在哪裡？</span>
+                        <span class="ps-kr">미포 정거장 어디에 있어요?</span>
                     </div>
                 </div>
             </div>
@@ -3727,9 +3743,9 @@
                 { time: '住宿資訊', isLabelTime: true, category: 'HOTEL', icon: SVG_ICONS.hotel, title: 'L7 海雲臺', desc: '點擊查看飯店地址與入住時間', sheetId: 'l7hotel' }
             ],
             2: [
-                { time: '08:00', category: 'FOOD', icon: SVG_ICONS.food, title: '極東豬肉湯飯', desc: '' },
-                { time: '09:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'Strut Coffee / Mega Coffee', desc: '推薦 千層蛋塔' },
-                { time: '09:30', category: 'TRANSPORT', icon: SVG_ICONS.train, title: '天空膠囊列車', desc: '尾浦 ➔ 青沙浦' },
+                { time: '09:00', category: 'FOOD', icon: SVG_ICONS.food, title: '極東豬肉湯飯', desc: '' },
+                { time: '10:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'Strut Coffee / Mega Coffee', desc: '推薦 千層蛋塔' },
+                { time: '11:00', category: 'TRANSPORT', icon: SVG_ICONS.train, title: '天空膠囊列車', desc: '尾浦 ➔ 青沙浦 ❘ 11:00~11:30 第六場（3人票）', highlight: true, sheetId: 'skycapsule' },
                 { time: '11:00', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '灌籃高手平交道 / 天空步道', desc: '' },
                 { time: '12:00', category: 'FOOD', icon: SVG_ICONS.food, title: '道熙家', desc: '推薦 綜合烤海鮮' },
                 { time: '14:00', category: 'ENTERTAINMENT', icon: SVG_ICONS.car, title: 'Skyline Luge 斜坡滑車', desc: '' },
@@ -3986,7 +4002,7 @@
         }
 
         let RATE = 0.0243;
-        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwzsPq52fMhvT9CPiDXuYkuKNgXd131QU6kLDL9MV61WUD3iUSFp2wJFCDKgXdE6vl-/exec";
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzBHHj0ZD4xK0ZdIWZ2LMeiG_FKV8z3LNT-jWgTseRVoleSri2itZBBRJBs-Ag7eDE74g/exec";
         const LOCAL_STORAGE_KEY = 'busan_v2_expenses_clean';
         let expenses = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) || '[]');
         let isWritingLock = false;
