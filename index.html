@@ -2484,6 +2484,285 @@
             z-index: 4000;
         }
         .toast-msg.show { opacity: 1; }
+
+        /* 商圈逛街地圖 Bottom Sheet 專屬樣式 */
+        .sm-map-card {
+            background: #F4EFE6;
+            border: 1.5px solid #E5DFC9;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 12px;
+            box-shadow: 0 3px 12px rgba(56, 52, 49, 0.05);
+        }
+        .sm-map-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 11px;
+            background: rgba(255, 255, 255, 0.88);
+            border-bottom: 1px solid #EAE4D8;
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+            font-weight: 600;
+        }
+        .sm-naver-all {
+            background: #03C75A;
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-size: 0.66rem;
+            font-weight: 700;
+        }
+        .sm-map-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #F7F3EB;
+            overflow: hidden;
+        }
+        .sm-svg-bg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .sm-pin {
+            position: absolute;
+            transform: translate(-50%, -100%);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .sm-pin:hover,
+        .sm-pin.active {
+            transform: translate(-50%, -110%) scale(1.16);
+            z-index: 12;
+        }
+        .sm-pin-dot {
+            width: 21px;
+            height: 21px;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+            background: var(--pin-color, var(--primary-coral));
+            border: 1.5px solid #FFFFFF;
+            box-shadow: 0 2px 6px rgba(56, 52, 49, 0.24);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sm-pin-num {
+            transform: rotate(45deg);
+            color: #FFFFFF;
+            font-size: 0.58rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        .sm-pin.visited .sm-pin-dot {
+            background: #B5A89E;
+            opacity: 0.85;
+        }
+        .sm-pin-label {
+            margin-top: 2px;
+            background: rgba(255, 255, 255, 0.94);
+            color: var(--ink-color);
+            font-size: 0.56rem;
+            font-weight: 700;
+            padding: 1px 4px;
+            border-radius: 3px;
+            border: 1px solid #E5DFC9;
+            white-space: nowrap;
+            line-height: 1.15;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        .sm-pin.active .sm-pin-label {
+            background: var(--ink-color);
+            color: #FFFFFF;
+            border-color: var(--ink-color);
+        }
+        .sm-pin.visited .sm-pin-label {
+            color: var(--ink-muted);
+            opacity: 0.85;
+        }
+        .sm-selected-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            background: #FFFFFF;
+            border-top: 1px solid #EAE4D8;
+        }
+        .sm-sel-info {
+            min-width: 0;
+            flex: 1;
+        }
+        .sm-sel-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--ink-color);
+            font-family: 'Noto Serif TC', serif;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sm-sel-desc {
+            font-size: 0.72rem;
+            color: var(--ink-muted);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sm-btn-naver-go {
+            background: #03C75A;
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 6px 11px;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        .sm-filter-row {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            scrollbar-width: none;
+        }
+        .sm-filter-row::-webkit-scrollbar { display: none; }
+        .sm-filter-chip {
+            background: #FAF6F0;
+            border: 1px solid #E5DFC9;
+            color: var(--ink-muted);
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .sm-filter-chip.active {
+            background: var(--accent-warm);
+            border-color: var(--accent-warm);
+            color: #FFFFFF;
+        }
+        .sm-shop-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .sm-shop-row {
+            background: #FFFFFF;
+            border: 1px solid #EAE4D8;
+            border-left: 4px solid var(--row-color, var(--primary-coral));
+            border-radius: 12px;
+            padding: 11px 12px;
+            cursor: pointer;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .sm-shop-row.active {
+            border-color: var(--accent-warm);
+            box-shadow: 0 3px 12px rgba(56, 52, 49, 0.08);
+        }
+        .sm-shop-row.visited {
+            opacity: 0.65;
+            background: #F8F5EF;
+        }
+        .sm-row-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+        .sm-row-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            flex: 1;
+            min-width: 0;
+        }
+        .sm-index-badge {
+            width: 21px;
+            height: 21px;
+            border-radius: 50%;
+            background: var(--row-color, var(--primary-coral));
+            color: #FFFFFF;
+            font-size: 0.68rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .sm-name-zh {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--ink-color);
+            font-family: 'Noto Serif TC', serif;
+        }
+        .sm-shop-row.visited .sm-name-zh {
+            text-decoration: line-through;
+        }
+        .sm-name-kr {
+            font-size: 0.72rem;
+            color: var(--accent-warm);
+            font-weight: 600;
+            margin-top: 1px;
+        }
+        .sm-feature {
+            font-size: 0.73rem;
+            color: var(--ink-muted);
+            margin-top: 3px;
+            line-height: 1.4;
+        }
+        .sm-check-btn {
+            background: #FAF6F0;
+            border: 1px solid #DFD7C8;
+            color: var(--ink-muted);
+            font-size: 0.66rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .sm-shop-row.visited .sm-check-btn {
+            background: var(--primary-coral);
+            border-color: var(--primary-coral);
+            color: #FFFFFF;
+        }
+        .sm-row-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px dashed #EFEAE2;
+        }
+        .sm-cat-tag {
+            font-size: 0.64rem;
+            color: #6E655F;
+            background: #EFEAE2;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .sm-naver-sm {
+            background: rgba(3, 199, 90, 0.12);
+            border: 1px solid rgba(3, 199, 90, 0.4);
+            color: #028A3E;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 8px;
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
@@ -2863,7 +3142,7 @@
                                     <path d="M16 10a4 4 0 0 1-8 0"/>
                                 </svg>
                                 <span>購買清單</span>
-                                <span class="checkin-mode-count" id="shopCountBadge">0/21</span>
+                                <span class="checkin-mode-count" id="shopCountBadge">0/28</span>
                             </button>
                             <button type="button" class="checkin-mode-btn" id="modeBtnFood" onclick="switchCheckinMode('food')">
                                 <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
@@ -2888,7 +3167,6 @@
                                 <button type="button" class="expense-filter-btn" data-store="超市" onclick="setShopStoreFilter('超市', this)">超市</button>
                                 <button type="button" class="expense-filter-btn" data-store="大創" onclick="setShopStoreFilter('大創', this)">大創</button>
                                 <button type="button" class="expense-filter-btn" data-store="Olive young" onclick="setShopStoreFilter('Olive young', this)">Olive young</button>
-                                <button type="button" class="expense-filter-btn" data-store="伴手禮" onclick="setShopStoreFilter('伴手禮', this)">伴手禮</button>
                                 <button type="button" class="expense-filter-btn" data-store="其他" onclick="setShopStoreFilter('其他', this)">其他</button>
                             </div>
                         </div>
@@ -3241,6 +3519,43 @@
                         <span class="ps-zh">請問尾浦乘車處在哪裡？</span>
                         <span class="ps-kr">미포 정거장 어디에 있어요?</span>
                     </div>
+                </div>
+            </div>
+
+            <!-- VIEW 5: 西面商圈逛街地圖 (Day 3) -->
+            <div class="sheet-view" id="sheet-view-seomyeonmap" style="display:none;">
+                <div class="sheet-header" style="border-left-color: #E0959E;">
+                    <div class="sheet-meta-row">
+                        <div class="sheet-meta-left">
+                            <span class="sheet-cat-box" style="border-color:#E0959E; color:#B05C67; background:rgba(224,149,158,0.12);">SHOPPING</span>
+                            <span class="sheet-time-label">
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                17:00
+                            </span>
+                        </div>
+                        <button type="button" class="sheet-close-btn" onclick="closeBottomSheet()">✕</button>
+                    </div>
+                    <div class="sheet-title">西面商圈逛街地圖（서면）</div>
+                </div>
+
+                <div class="sheet-scroll-body">
+                    <div class="sm-map-card sheet-stagger-item">
+                        <div class="sm-map-topbar">
+                            <span>📍 西面站 1/2 號線 ～ 田浦咖啡街周邊</span>
+                            <a class="sm-naver-all" href="https://naver.me/xUZsGX7S" target="_blank" rel="noopener noreferrer">Naver 清單 ↗</a>
+                        </div>
+                        <div class="sm-map-stage" id="seomyeonMapStage"></div>
+                        <div class="sm-selected-bar" id="seomyeonSelectedBar"></div>
+                    </div>
+
+                    <div class="sm-filter-row sheet-stagger-item" id="seomyeonFilterRow">
+                        <button type="button" class="sm-filter-chip active" onclick="setSeomyeonFilter('ALL', this)">全部</button>
+                        <button type="button" class="sm-filter-chip" onclick="setSeomyeonFilter('逛街', this)">逛街 / 選物</button>
+                        <button type="button" class="sm-filter-chip" onclick="setSeomyeonFilter('美妝藥局', this)">美妝 / 藥局</button>
+                        <button type="button" class="sm-filter-chip" onclick="setSeomyeonFilter('美食', this)">美食 / 咖啡</button>
+                    </div>
+
+                    <div class="sm-shop-list sheet-stagger-item" id="seomyeonShopList"></div>
                 </div>
             </div>
         </div>
@@ -3758,7 +4073,7 @@
                 { time: '11:00', category: 'EXPERIENCE', icon: SVG_ICONS.spa, title: 'Spa Land 汗蒸幕', desc: '' },
                 { time: '14:00', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '新世界百貨', desc: '3F 外國人服務中心領折價券' },
                 { time: '16:00', category: 'TRANSPORT', icon: SVG_ICONS.train, title: '前往西面', desc: '', metro: '海雲臺 ➔ 西面', metroName: '釜山2號線', metroColor: 'var(--metro-line-2)' },
-                { time: '17:00', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '西面商圈逛街', desc: 'Musinsa、大創' },
+                { time: '17:00', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '西面商圈逛街', desc: '點擊查看西面商圈逛街地圖與店家特色', sheetId: 'seomyeonmap' },
                 { time: '19:00', category: 'FOOD', icon: SVG_ICONS.food, title: '83 獬豸', desc: 'CatchTable 現場預約' },
                 { time: '住宿資訊', isLabelTime: true, category: 'HOTEL', icon: SVG_ICONS.hotel, title: 'Urban Groove Hotel', desc: '點擊查看飯店地址與入住時間', sheetId: 'urbangroove' }
             ],
@@ -3877,6 +4192,10 @@
             const activeView = document.getElementById('sheet-view-' + (sheetId || 'haeundae'));
             if (activeView) {
                 activeView.style.display = 'flex';
+            }
+
+            if (sheetId === 'seomyeonmap') {
+                renderSeomyeonMap();
             }
 
             overlay.classList.add('open');
@@ -5151,7 +5470,272 @@
                         <path d="M10 52 Q16 46 20 56 Q14 62 10 52 Z" fill="#FFF8D6" stroke="#D4B86A" stroke-width="0.9"/>
                         <!-- 底部英韓品名 -->
                         <text x="35" y="75" font-size="5.2" fill="#2B2927" text-anchor="middle" font-weight="700" letter-spacing="0.3">GARLIC BUTTER BAGEL CHIPS</text>
-                        <text x="35" y="84" font-size="6.2" fill="#7A5835" text-anchor="middle" font-weight="700">갈릭버터 베이글칩</text>
+                    <text x="35" y="84" font-size="6.2" fill="#7A5835" text-anchor="middle" font-weight="700">갈릭버터 베이글칩</text>
+                    </g>
+                </svg>`,
+                dongastain: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="48" ry="5.5" fill="#5C544C" opacity="0.12"/>
+                    <!-- 吊卡紙板包裝 (DONG-A 싹스틱) -->
+                    <rect x="34" y="10" width="92" height="122" rx="6" fill="#F2ECE1" stroke="#383431" stroke-width="1.5"/>
+                    <circle cx="80" cy="18" r="3.5" fill="#FCFAF2" stroke="#383431" stroke-width="1.1"/>
+                    <text x="42" y="21" font-size="5" fill="#5C544C" font-weight="700">오렌지향</text>
+                    <text x="118" y="21" font-size="6.2" fill="#2B2927" text-anchor="end" font-weight="700">₩1,500</text>
+                    <!-- 桃紅六角標籤與白襯衫污漬插畫 -->
+                    <path d="M68 27 L116 27 L120 35 L120 72 L64 72 L64 35 Z" fill="#E6396B" stroke="#383431" stroke-width="1.1"/>
+                    <text x="92" y="39" font-size="5.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">즉석에서 옷에 묻은</text>
+                    <text x="92" y="47" font-size="6.5" fill="#FFF000" text-anchor="middle" font-weight="700">얼룩 제거!</text>
+                    <path d="M72 52 L112 52 L115 72 L69 72 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+                    <circle cx="83" cy="63" r="4" fill="#94A3B8" opacity="0.65"/>
+                    <!-- 韓文品名 싹스틱 CLEANER -->
+                    <text x="95" y="88" font-size="11.5" fill="#2B2927" text-anchor="middle" font-weight="700">싹스틱</text>
+                    <text x="96" y="96" font-size="5.5" fill="#5C544C" text-anchor="middle" font-weight="700">CLEANER</text>
+                    <!-- 底部適用項目勾選清單 -->
+                    <text x="72" y="108" font-size="5.2" fill="#383431" font-weight="600">☑ 음식얼룩</text>
+                    <text x="72" y="116" font-size="5.2" fill="#383431" font-weight="600">☑ 케첩, 소스</text>
+                    <text x="72" y="124" font-size="5.2" fill="#383431" font-weight="600">☑ 커피, 음료</text>
+                    <!-- 左側白蓋青綠筆身去漬筆 -->
+                    <g transform="translate(43, 28)">
+                        <rect x="0" y="0" width="16" height="34" rx="4" fill="#FFFFFF" stroke="#383431" stroke-width="1.4"/>
+                        <rect x="13" y="4" width="3" height="24" rx="1.5" fill="#E2E8F0"/>
+                        <rect x="1" y="34" width="14" height="50" fill="#18A39E" stroke="#383431" stroke-width="1.4"/>
+                        <text x="8" y="55" font-size="5" fill="#FFFFFF" text-anchor="middle" font-weight="700" transform="rotate(90, 8, 55)">DONG-A</text>
+                        <rect x="1" y="84" width="14" height="14" rx="2" fill="#FFFFFF" stroke="#383431" stroke-width="1.4"/>
+                    </g>
+                </svg>`,
+                daisobrush: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="50" ry="5.5" fill="#5C544C" opacity="0.12"/>
+                    <!-- 透明外包裝袋與黑色頂卡 -->
+                    <rect x="26" y="12" width="108" height="120" rx="6" fill="#F4F6F8" stroke="#383431" stroke-width="1.5"/>
+                    <path d="M26 18 Q26 12 32 12 L128 12 Q134 12 134 18 L134 38 L26 38 Z" fill="#1E1E20" stroke="#383431" stroke-width="1.4"/>
+                    <circle cx="80" cy="21" r="4" fill="#FCFAF2" stroke="#383431" stroke-width="1.1"/>
+                    <text x="34" y="33" font-size="5.5" fill="#FFFFFF" font-weight="700">くるくる回すだけ</text>
+                    <text x="126" y="33" font-size="5.2" fill="#E2E8F0" text-anchor="end" font-weight="600">水なしOK</text>
+                    <!-- 黑色鐵盒與粗孔活性炭乾洗海綿 -->
+                    <rect x="34" y="44" width="92" height="78" rx="8" fill="#232426" stroke="#383431" stroke-width="1.5"/>
+                    <rect x="40" y="50" width="80" height="66" rx="5" fill="#34363A" stroke="#52525B" stroke-width="1" stroke-dasharray="2 1.5"/>
+                    <!-- 盒面白色標籤 -->
+                    <rect x="52" y="56" width="56" height="26" rx="2" fill="#18181B" stroke="#FFFFFF" stroke-width="1"/>
+                    <text x="80" y="65" font-size="5" fill="#E2E8F0" text-anchor="middle" font-weight="700">MAKEUP BRUSH</text>
+                    <text x="80" y="76" font-size="8.2" fill="#FFFFFF" text-anchor="middle" font-family="Noto Serif TC, serif" font-style="italic" font-weight="700">Dry Cleaner</text>
+                    <!-- 粉紅餘粉與斜刷彩妝刷具插畫 -->
+                    <ellipse cx="98" cy="96" rx="14" ry="8" fill="#F472B6" opacity="0.85"/>
+                    <g transform="translate(36, 86) rotate(-18)">
+                        <rect x="0" y="4" width="28" height="6" rx="2" fill="#4C1D95" stroke="#1E1B4B" stroke-width="0.9"/>
+                        <rect x="28" y="3.5" width="7" height="7" fill="#E2E8F0" stroke="#383431" stroke-width="0.8"/>
+                        <path d="M35 2 L48 0 Q51 7 48 14 L35 12 Z" fill="#F9A8D4" stroke="#383431" stroke-width="0.9"/>
+                    </g>
+                    <text x="80" y="114" font-size="5" fill="#FFFFFF" text-anchor="middle" font-weight="700">アイシャドウチップもOK</text>
+                </svg>`,
+                cjtrufflesalt: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="82" cy="139" rx="48" ry="5.5" fill="#5C544C" opacity="0.12"/>
+                    <!-- 右後方黑松露切片盤 -->
+                    <ellipse cx="114" cy="96" rx="28" ry="13" fill="#FFFFFF" stroke="#D5CEC2" stroke-width="1.3"/>
+                    <circle cx="108" cy="84" r="10" fill="#3B312B" stroke="#231D1A" stroke-width="1.2"/>
+                    <ellipse cx="122" cy="93" rx="9" ry="6" fill="#E7D8C5" stroke="#5C4938" stroke-width="1.2"/>
+                    <!-- 左前方玻璃調味罐 (白雪 백설 트러플 솔트) -->
+                    <g transform="translate(36, 12)">
+                        <!-- 透明研磨蓋 -->
+                        <path d="M12 0 L44 0 L49 14 L49 26 L7 26 L7 14 Z" fill="#F1F5F9" stroke="#383431" stroke-width="1.4"/>
+                        <line x1="18" y1="0" x2="16" y2="26" stroke="#CBD5E1" stroke-width="1"/>
+                        <line x1="38" y1="0" x2="40" y2="26" stroke="#CBD5E1" stroke-width="1"/>
+                        <!-- 罐身白褐漸層貼紙 -->
+                        <rect x="7" y="26" width="42" height="94" rx="4" fill="#FAF7F2" stroke="#383431" stroke-width="1.5"/>
+                        <path d="M7 84 Q28 78 49 84 L49 116 Q28 121 7 116 Z" fill="#9C846C"/>
+                        <!-- 白雪雪花紅標 -->
+                        <circle cx="20" cy="38" r="4.5" fill="none" stroke="#D62828" stroke-width="1.5" stroke-dasharray="2 1.2"/>
+                        <text x="35" y="40.5" font-size="6.8" fill="#2B2927" text-anchor="middle" font-weight="700">백설</text>
+                        <text x="28" y="50" font-size="5" fill="#5C544C" text-anchor="middle" font-weight="700">찍어먹는 트러플 솔트</text>
+                        <text x="28" y="61" font-size="8.2" fill="#5A3E28" font-family="Noto Serif TC, serif" text-anchor="middle" font-weight="700">TRUFFLE</text>
+                        <!-- 松露剖面圖示 -->
+                        <circle cx="28" cy="74" r="7.5" fill="#3B2F2F" stroke="#231D1A" stroke-width="1"/>
+                        <path d="M23 70 Q28 66 32 72 Q29 77 23 75 Z" fill="#DFC8A8"/>
+                        <text x="28" y="96" font-size="4.6" fill="#FFF8EE" text-anchor="middle" font-weight="700">ANDES LAKE SALT</text>
+                        <text x="28" y="103" font-size="4.2" fill="#F5E6D3" text-anchor="middle" font-weight="600">안데스 호수 소금</text>
+                        <text x="28" y="113" font-size="6.2" fill="#FFFFFF" text-anchor="middle" font-weight="700">50 g</text>
+                    </g>
+                </svg>`,
+                teazenwatermelon: `<svg viewBox="0 0 160 150">
+                    <defs>
+                        <linearGradient id="watermelonBoxGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#F472B6"/>
+                            <stop offset="48%" stop-color="#D1FAE5"/>
+                            <stop offset="100%" stop-color="#FB7185"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="54" ry="5.5" fill="#5C544C" opacity="0.12"/>
+                    <!-- 左側西瓜烏龍茶粉外盒 -->
+                    <rect x="16" y="18" width="96" height="106" rx="4" fill="url(#watermelonBoxGrad)" stroke="#383431" stroke-width="1.5"/>
+                    <!-- 西瓜籽點綴 -->
+                    <ellipse cx="28" cy="38" rx="1.5" ry="2.5" fill="#1F2937" transform="rotate(-20, 28, 38)"/>
+                    <ellipse cx="32" cy="54" rx="1.5" ry="2.5" fill="#1F2937" transform="rotate(-20, 32, 54)"/>
+                    <ellipse cx="96" cy="42" rx="1.5" ry="2.5" fill="#1F2937" transform="rotate(20, 96, 42)"/>
+                    <text x="64" y="33" font-size="7.5" fill="#1F2937" text-anchor="middle" font-weight="700" letter-spacing="1">TEAZEN</text>
+                    <!-- 中央白色方框紅字 ICED TEA -->
+                    <rect x="38" y="39" width="52" height="42" rx="2" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+                    <text x="64" y="54" font-size="11.5" fill="#DC2626" text-anchor="middle" font-weight="700">ICED</text>
+                    <text x="64" y="67" font-size="11.5" fill="#DC2626" text-anchor="middle" font-weight="700">TEA</text>
+                    <text x="64" y="75" font-size="4" fill="#991B1B" text-anchor="middle" font-weight="600">Watermelon Oolong Tea</text>
+                    <text x="64" y="92" font-size="7.2" fill="#FFFFFF" stroke="#383431" stroke-width="0.4" text-anchor="middle" font-weight="700">ZERO SUGAR</text>
+                    <text x="64" y="105" font-size="8.2" fill="#1F2937" text-anchor="middle" font-weight="700">티젠 아이스티 <tspan fill="#BE123C" font-size="6.2">수박우롱티</tspan></text>
+                    <text x="64" y="116" font-size="4.8" fill="#374151" text-anchor="middle" font-weight="600">200 g (5g × 40개입) / 49 kcal</text>
+                    <!-- 右側傾斜單條隨手包 -->
+                    <g transform="translate(116, 22) rotate(-8)">
+                        <rect x="0" y="0" width="22" height="106" rx="2.5" fill="#A5F3FC" stroke="#383431" stroke-width="1.4"/>
+                        <rect x="0" y="0" width="22" height="7" fill="#DC2626"/>
+                        <rect x="0" y="66" width="22" height="33" fill="#FDA4AF"/>
+                        <rect x="0" y="99" width="22" height="7" fill="#DC2626"/>
+                        <text x="11" y="22" font-size="4.2" fill="#1F2937" text-anchor="middle" font-weight="700">TEAZEN</text>
+                        <rect x="3" y="27" width="16" height="16" fill="#FFFFFF"/>
+                        <text x="11" y="34.5" font-size="4.5" fill="#DC2626" text-anchor="middle" font-weight="700">ICED</text>
+                        <text x="11" y="40.5" font-size="4.5" fill="#DC2626" text-anchor="middle" font-weight="700">TEA</text>
+                        <text x="11" y="65" font-size="5" fill="#1F2937" text-anchor="middle" font-weight="700" transform="rotate(90, 11, 65)">수박우롱티</text>
+                    </g>
+                </svg>`,
+                goodtodaygim: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="54" ry="5.5" fill="#5C544C" opacity="0.12"/>
+                    <!-- 左後方水藍袋 (原味 오리지날) -->
+                    <g transform="translate(14, 22) rotate(-5)">
+                        <rect x="0" y="0" width="54" height="78" rx="4" fill="#B9D9EB" stroke="#383431" stroke-width="1.3"/>
+                        <rect x="18" y="12" width="18" height="16" rx="5" fill="#D62828"/>
+                        <text x="27" y="20" font-size="4.5" fill="#FFF" text-anchor="middle" font-weight="700">오늘</text>
+                        <text x="27" y="25" font-size="4.5" fill="#FFF" text-anchor="middle" font-weight="700">좋은</text>
+                        <text x="27" y="42" font-size="7.5" fill="#1E3A8A" text-anchor="middle" font-weight="700">김부각</text>
+                        <text x="27" y="51" font-size="6.5" fill="#1E3A8A" text-anchor="middle" font-weight="700">오리지날</text>
+                    </g>
+                    <!-- 右後方嫩綠袋 (青陽美乃滋 청양마요맛) -->
+                    <g transform="translate(92, 22) rotate(5)">
+                        <rect x="0" y="0" width="54" height="78" rx="4" fill="#A7D49B" stroke="#383431" stroke-width="1.3"/>
+                        <rect x="18" y="12" width="18" height="16" rx="5" fill="#D62828"/>
+                        <text x="27" y="20" font-size="4.5" fill="#FFF" text-anchor="middle" font-weight="700">오늘</text>
+                        <text x="27" y="25" font-size="4.5" fill="#FFF" text-anchor="middle" font-weight="700">좋은</text>
+                        <text x="27" y="42" font-size="7.5" fill="#14532D" text-anchor="middle" font-weight="700">김부각</text>
+                        <text x="27" y="51" font-size="6" fill="#14532D" text-anchor="middle" font-weight="700">청양마요맛</text>
+                    </g>
+                    <!-- 正中央主打粉紅袋 (烤蒜鮮蝦 구운마늘&새우) -->
+                    <g transform="translate(42, 32)">
+                        <rect x="0" y="0" width="76" height="98" rx="5" fill="#F8C8D0" stroke="#383431" stroke-width="1.5"/>
+                        <line x1="0" y1="8" x2="76" y2="8" stroke="#D99BA6" stroke-width="1.2"/>
+                        <circle cx="38" cy="4.5" r="2.2" fill="#FCFAF2" stroke="#383431" stroke-width="0.8"/>
+                        <!-- 오늘 좋은 紅框商標 -->
+                        <rect x="27" y="14" width="22" height="20" rx="6" fill="#D62828"/>
+                        <text x="38" y="22.5" font-size="5.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">오늘</text>
+                        <text x="38" y="29" font-size="5.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">좋은</text>
+                        <text x="38" y="32.5" font-size="2.6" fill="#FFE4E6" text-anchor="middle" font-weight="700">GOOD TODAY</text>
+                        <text x="38" y="48" font-size="9.5" fill="#881337" text-anchor="middle" font-weight="700">김부각</text>
+                        <text x="38" y="58" font-size="7.8" fill="#9F1239" text-anchor="middle" font-weight="700">구운마늘&amp;새우</text>
+                        <!-- 酥炸糯米海苔片與鮮蝦插畫 -->
+                        <path d="M12 68 Q22 60 30 68 Q22 76 12 72 Z" fill="#2D312E" stroke="#F8FAFC" stroke-width="1.2"/>
+                        <path d="M46 72 Q56 64 64 72 Q56 80 46 76 Z" fill="#2D312E" stroke="#F8FAFC" stroke-width="1.2"/>
+                        <path d="M31 74 Q39 68 43 76 Q38 82 32 78" fill="none" stroke="#EA580C" stroke-width="3.2" stroke-linecap="round"/>
+                        <!-- 底部金圓章 15.5% -->
+                        <circle cx="56" cy="84" r="10.5" fill="#B45309" stroke="#FEF3C7" stroke-width="1"/>
+                        <text x="56" y="82.5" font-size="3.6" fill="#FEF3C7" text-anchor="middle" font-weight="700">김 함량</text>
+                        <text x="56" y="88.5" font-size="5.2" fill="#FFFFFF" text-anchor="middle" font-weight="700">15.5%</text>
+                        <text x="16" y="90" font-size="6.5" fill="#4A3538" font-weight="700">50 g</text>
+                    </g>
+                </svg>`,
+                ottogichicken: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="50" ry="5.5" fill="#5C544C" opacity="0.12"/>
+                    <!-- 白色4入袋裝 (오뚜기 동대문식 닭한마리 칼국수) -->
+                    <path d="M26 14 L134 14 L131 128 Q80 132 29 128 Z" fill="#FFFFFF" stroke="#383431" stroke-width="1.5"/>
+                    <path d="M29 116 L131 116 L131 128 Q80 132 29 128 Z" fill="#D1D5DB"/>
+                    <!-- 頂部 4개입 標示 -->
+                    <rect x="44" y="21" width="72" height="12" rx="2" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.1"/>
+                    <text x="66" y="29.5" font-size="6.5" fill="#1F2937" text-anchor="middle" font-weight="700">닭칼국수</text>
+                    <rect x="92" y="21" width="24" height="12" fill="#1F2937"/>
+                    <text x="104" y="29.5" font-size="6.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">4개입</text>
+                    <!-- 不倒翁紅標 -->
+                    <circle cx="80" cy="43" r="8.5" fill="#C92A2A" stroke="#FFFFFF" stroke-width="1.2"/>
+                    <text x="80" y="45.5" font-size="5.2" fill="#FFFFFF" text-anchor="middle" font-weight="700">오뚜기</text>
+                    <!-- 紅色筆刷標籤：동대문식 -->
+                    <rect x="36" y="46" width="34" height="10" rx="3" fill="#DC2626" transform="rotate(-6, 53, 51)"/>
+                    <text x="53" y="53" font-size="5.5" fill="#FFFFFF" text-anchor="middle" font-weight="700" transform="rotate(-6, 53, 51)">동대문식</text>
+                    <!-- 大書法字：한마리 닭칼국수 -->
+                    <text x="78" y="65" font-size="6.5" fill="#1F2937" text-anchor="middle" font-weight="700">한마리</text>
+                    <text x="58" y="84" font-size="18" fill="#111827" font-family="Noto Serif TC, serif" text-anchor="middle" font-weight="700">닭칼</text>
+                    <text x="84" y="86" font-size="6.5" fill="#111827" font-weight="700">국수</text>
+                    <text x="54" y="96" font-size="4.8" fill="#4B5563" text-anchor="middle" font-weight="600">Dakhanmari</text>
+                    <!-- 右下濃郁雞湯刀削麵碗 -->
+                    <g transform="translate(82, 76)">
+                        <path d="M2 14 Q22 36 42 14 Z" fill="#9CA3AF" stroke="#383431" stroke-width="1.2"/>
+                        <ellipse cx="22" cy="14" rx="20" ry="7" fill="#FEF08A" stroke="#383431" stroke-width="1.2"/>
+                        <path d="M8 14 Q16 11 22 15 Q28 11 35 14" fill="none" stroke="#EAB308" stroke-width="1.8"/>
+                        <ellipse cx="20" cy="13" rx="6" ry="3" fill="#FDE68A" stroke="#B45309" stroke-width="0.7"/>
+                        <circle cx="28" cy="12" r="2" fill="#16A34A"/>
+                        <circle cx="25" cy="15" r="1.6" fill="#DC2626"/>
+                    </g>
+                    <text x="58" y="123" font-size="4.5" fill="#374151" text-anchor="middle" font-weight="600">475 g (1,700 kcal) (4개입)</text>
+                </svg>`,
+                ottogisesameramen: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="50" ry="5.5" fill="#5C544C" opacity="0.12"/>
+                    <!-- 黃紅經典4入袋裝 (열려라 참깨라면) -->
+                    <path d="M26 14 L134 14 L131 128 Q80 132 29 128 Z" fill="#FACC15" stroke="#383431" stroke-width="1.5"/>
+                    <path d="M26 14 L134 14 L133 38 L27 38 Z" fill="#E5E7EB" stroke="#383431" stroke-width="1.2"/>
+                    <!-- 頂部橫幅 -->
+                    <rect x="38" y="21" width="84" height="11" rx="2" fill="#DC2626"/>
+                    <text x="68" y="29" font-size="6.5" fill="#FEF08A" text-anchor="middle" font-weight="700">열려라 참깨라면</text>
+                    <rect x="100" y="21" width="22" height="11" fill="#A16207"/>
+                    <text x="111" y="29" font-size="6" fill="#FFFFFF" text-anchor="middle" font-weight="700">4개입</text>
+                    <!-- 中央大紅圓背景與兩根紅辣椒 -->
+                    <ellipse cx="80" cy="76" rx="48" ry="34" fill="#DC2626"/>
+                    <circle cx="80" cy="52" r="8" fill="#B91C1C" stroke="#FFFFFF" stroke-width="1.2"/>
+                    <text x="80" y="54.5" font-size="4.8" fill="#FFFFFF" text-anchor="middle" font-weight="700">오뚜기</text>
+                    <path d="M92 60 Q106 58 114 48" fill="none" stroke="#991B1B" stroke-width="3.2" stroke-linecap="round"/>
+                    <path d="M96 65 Q110 64 118 54" fill="none" stroke="#EF4444" stroke-width="3.2" stroke-linecap="round"/>
+                    <!-- 火焰字體：열려라 참깨라면 -->
+                    <text x="54" y="75" font-size="13.5" fill="#1F2937" stroke="#FDE047" stroke-width="1.1" text-anchor="middle" font-weight="700">열려라</text>
+                    <text x="95" y="83" font-size="12" fill="#15803D" stroke="#FFFFFF" stroke-width="1" text-anchor="middle" font-weight="700">참깨<tspan fill="#FFFFFF" stroke="#15803D" stroke-width="0.6" font-size="7.5">라면</tspan></text>
+                    <!-- 底部辣湯拉麵碗與蛋塊圖章 -->
+                    <g transform="translate(52, 88)">
+                        <path d="M2 14 Q28 36 54 14 Z" fill="#1F2937"/>
+                        <ellipse cx="28" cy="14" rx="26" ry="8" fill="#B91C1C" stroke="#383431" stroke-width="1.1"/>
+                        <path d="M10 14 Q20 10 28 15 Q36 10 46 14" fill="none" stroke="#FDBA74" stroke-width="2"/>
+                        <circle cx="34" cy="13" r="4.5" fill="#FDE047"/>
+                    </g>
+                    <!-- 右下雞蛋氣泡標籤 -->
+                    <ellipse cx="114" cy="100" rx="15" ry="10" fill="#FFFFFF" stroke="#383431" stroke-width="1"/>
+                    <circle cx="114" cy="97" r="4" fill="#F59E0B"/>
+                    <text x="114" y="106" font-size="3.6" fill="#1F2937" text-anchor="middle" font-weight="700">계란블럭!</text>
+                </svg>`,
+                ogranola: `<svg viewBox="0 0 160 150">
+                    <circle cx="132" cy="36" r="34" fill="#FFFFFF" opacity="0.5"/>
+                    <ellipse cx="80" cy="139" rx="54" ry="5.5" fill="#5C544C" opacity="0.12"/>
+                    <!-- 右後方酒紅巧克力袋 (리얼 초콜릿 41%) -->
+                    <g transform="translate(84, 24)">
+                        <rect x="0" y="0" width="60" height="96" rx="4.5" fill="#9F1239" stroke="#383431" stroke-width="1.4"/>
+                        <path d="M8 0 L52 0 L50 42 Q30 50 10 42 Z" fill="#FAF8F5"/>
+                        <text x="30" y="13" font-size="6.2" fill="#4A2E1B" text-anchor="middle" font-weight="700">오!그래놀라</text>
+                        <text x="30" y="29" font-size="14" fill="#4A2E1B" text-anchor="middle" font-weight="700">오트</text>
+                        <text x="30" y="38" font-size="5.5" fill="#9F1239" text-anchor="middle" font-weight="700">리얼 초콜릿</text>
+                        <circle cx="24" cy="68" r="14" fill="#FFFFFF"/>
+                        <circle cx="24" cy="66" r="11" fill="#5C3A21"/>
+                        <text x="48" y="64" font-size="8.5" fill="#FDE047" text-anchor="middle" font-weight="700">41%</text>
+                    </g>
+                    <!-- 左前方主打寶藍堅果袋 (통넛츠 50%) -->
+                    <g transform="translate(16, 16)">
+                        <rect x="0" y="0" width="68" height="108" rx="5" fill="#1D4ED8" stroke="#383431" stroke-width="1.5"/>
+                        <path d="M0 92 Q34 86 68 92 L68 103 Q68 108 63 108 L5 108 Q0 108 0 103 Z" fill="#FACC15"/>
+                        <path d="M9 0 L59 0 L57 48 Q34 57 11 48 Z" fill="#FAF8F5"/>
+                        <text x="34" y="8" font-size="3.8" fill="#8C827A" text-anchor="middle" font-weight="700">Market O NATURE</text>
+                        <text x="34" y="18" font-size="7.5" fill="#1E3A8A" text-anchor="middle" font-weight="700">오!그래놀라</text>
+                        <text x="34" y="36" font-size="17" fill="#1E3A8A" text-anchor="middle" font-weight="700">오트</text>
+                        <text x="34" y="45" font-size="6.2" fill="#92400E" text-anchor="middle" font-weight="700">통넛츠</text>
+                        <!-- 優格堅果燕麥碗插畫 -->
+                        <path d="M12 76 Q28 96 44 76 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1"/>
+                        <ellipse cx="28" cy="76" rx="16" ry="6" fill="#FEF3C7" stroke="#D97706" stroke-width="0.9"/>
+                        <circle cx="23" cy="75" r="2.2" fill="#B45309"/>
+                        <circle cx="31" cy="74" r="2.5" fill="#92400E"/>
+                        <circle cx="27" cy="77" r="2" fill="#F59E0B"/>
+                        <!-- 黃字 50% -->
+                        <text x="54" y="64" font-size="4.2" fill="#FEF08A" text-anchor="middle" font-weight="700">맛있는 오트</text>
+                        <text x="54" y="76" font-size="10.5" fill="#FDE047" text-anchor="middle" font-weight="700">50%</text>
                     </g>
                 </svg>`
             };
@@ -5169,20 +5753,26 @@
             { id: 'madeca21', store: 'Olive young', badge: 'Olive Young', bg: '#E4F4EC', name: 'Madeca 21 積雪草舒緩噴霧', krName: '마데카21 테카 솔루션 미스트 토너', tags: ['積雪草舒緩', '細緻噴霧', '退紅補水'], desc: '東國製藥旗下高純度積雪草 TECA 舒緩噴霧化妝水，冬日室內暖氣乾燥或敏感泛紅時隨時一噴鎮定。', stamped: false },
             { id: 'daisocloth', store: '大創', badge: '韓國大創', bg: '#ECEFF4', name: '大創 超細纖維抹布 (3入)', krName: '극세사행주 3매입 (32×32cm)', tags: ['超細纖維', '強力吸水', '₩1,000神物'], desc: '只要 ₩1,000 的超高 CP 值居家神物！三色入（白/藍/灰），組織細密吸水力極強、擦拭水垢不留毛絮。', stamped: false },
             { id: 'daisohand', store: '大創', badge: '韓國大創', bg: '#E5F2F6', name: '大創 蜂膠膠原蛋白手膜', krName: '꿀광보습 핸드케어 팩 (1세트)', tags: ['蜂膠滋潤', '膠原蛋白', '手套式手膜'], desc: '冬日韓國乾冷必備！含蜂膠與膠原蛋白精華，像戴手套一樣穿戴 20 分鐘，深層修護乾燥粗糙雙手。', stamped: false },
+            { id: 'dongastain', store: '大創', badge: '韓國大創', bg: '#F7EFEA', name: 'Dong-A 隨身去漬筆', krName: '동아 싹스틱 클리너 (오렌지향)', tags: ['隨身急救', '食物咖啡漬', '₩1,500神物'], desc: '韓國大創必買 ₩1,500 急救神筆！清新柑橘香氣，吃烤肉或喝咖啡不小心沾到衣服時立即塗抹擦拭，輕鬆去除污漬。', stamped: false },
+            { id: 'daisobrush', store: '大創', badge: '韓國大創', bg: '#ECEEF2', name: '大創 刷具清潔盒', krName: '메이크업 브러쉬 드라이 클리너', tags: ['乾洗刷具', '免水洗秒換色', '鐵盒好收納'], desc: '彩妝控必收平價好物！不需用水或清潔液，只要將眼影刷、腮紅刷在黑色粗孔海綿上畫圈輕刷，秒速帶走餘粉不混色。', stamped: false },
             { id: 'hetras', store: '其他', badge: '其他', bg: '#F7F2E4', name: 'HETRAS 固態香氛 (Daisy)', krName: '헤트라스 프리미엄 퍼퓸 고체 탈취제 (300g)', tags: ['室內擴香', '除臭芳香', '顏料罐造型'], desc: '韓國超人氣顏料鐵罐造型固態香氛！大容量 300g 兼具除臭與持久擴香，Daisy 雛菊香氣清新療癒。', stamped: false },
-            { id: 'milkyshop', store: '伴手禮', badge: '伴手禮', bg: '#FAF0E1', name: 'Milky Shop 焦糖奶油夾心餅', krName: '밀키샵 카라멜 버터샌드 (Milky Shop)', tags: ['首爾爆紅', '濃郁奶油餅', '精緻伴手禮'], desc: '從首爾紅遍全韓的超人氣復古奶油夾心餅！酥脆法式餅乾夾入厚實法國發酵奶油與焦糖流心，冰鎮後更好吃。', stamped: false },
+            { id: 'milkyshop', store: '其他', badge: '其他', bg: '#FAF0E1', name: 'Milky Shop 焦糖奶油夾心餅', krName: '밀키샵 카라멜 버터샌드 (Milky Shop)', tags: ['首爾爆紅', '濃郁奶油餅', '精緻伴手禮'], desc: '從首爾紅遍全韓的超人氣復古奶油夾心餅！酥脆法式餅乾夾入厚實法國發酵奶油與焦糖流心，冰鎮後更好吃。', stamped: false },
             { id: 'yegamdip', store: '超市', badge: '韓國超市', bg: '#EBF2E6', name: '好麗友 預感沾醬洋芋片', krName: '오리온 찍먹 예감 갈릭청양마요 소스맛', tags: ['內附沾醬盒', '蒜香青陽美乃滋', '非油炸烘焙'], desc: '韓國超市超驚豔零食！非油炸波浪馬鈴薯片內附一整盒「蒜香青陽辣椒美乃滋沾醬」，濃郁微辣超涮嘴。', stamped: false },
             { id: 'arihnoodle', store: '超市', badge: '韓國超市', bg: '#F6EDE2', name: '韓國 ARIH 現代拌麵', krName: '아리 모던누들 (ARIH Modern Noodle)', tags: ['7種風味', '松露牛肉/奶油醬油', '餐廳級拌麵'], desc: '韓國熱銷人氣現代拌麵！共有海苔超辣、奶油醬油、松露牛肉、韓式辣醬奶油、蛤蜊等 7 種風味，Q彈麵條完美吸附醬汁。', stamped: false },
             { id: 'ottogisesame', store: '超市', badge: '韓國超市', bg: '#FBF3D5', name: '不倒翁 100%香醇芝麻油', krName: '오뚜기 고소한 참기름 (500ml)', tags: ['100%整顆芝麻', '鐵罐裝大容量', '韓式料理靈魂'], desc: '韓國家庭廚房必備國民麻油！嚴選 100% 整顆芝麻低溫焙炒壓榨，開瓶香氣超濃郁，拌飯、拌麵或沾肉都絕配。', stamped: false },
+            { id: 'cjtrufflesalt', store: '超市', badge: '韓國超市', bg: '#F4EFE8', name: 'CJ 白雪松露風味鹽', krName: '백설 찍어먹는 트러플 솔트 (50g)', tags: ['安地斯湖鹽', '濃郁黑松露香', '牛排炸物絕配'], desc: '純淨安地斯湖鹽融入香氣濃郁的義大利黑松露，只要輕撒一點在煎牛排、烤五花肉或炸薯條上，瞬間升級高級餐廳風味！', stamped: false },
+            { id: 'teazenwatermelon', store: '超市', badge: '韓國超市', bg: '#FDECEF', name: 'TEAZEN 茶禪零糖冰茶-西瓜烏龍', krName: '티젠 아이스티 수박우롱티 제로슈거 (40개입)', tags: ['零糖低卡', '清甜西瓜烏龍', '冷水即溶隨手包'], desc: '韓國國民康普茶品牌 TEAZEN 超人氣新品！香甜多汁的西瓜果香完美融合回甘烏龍茶底，零糖無負擔、冷水一沖即溶。', stamped: false },
+            { id: 'goodtodaygim', store: '超市', badge: '韓國超市', bg: '#F9ECEF', name: 'GOOD TODAY 韓式海苔脆片', krName: '오늘좋은 김부각 (오리지날/구운마늘&새우/청양마요)', tags: ['樂天超市自有品牌', '三種超人氣口味', '酥脆下酒零食'], desc: '韓國樂天超市自有品牌 오늘좋은 爆紅零食！嚴選海苔裹上糯米漿酥炸，原味、烤蒜鮮蝦與青陽美乃滋三種口味都超涮嘴。', stamped: false },
+            { id: 'ottogichicken', store: '超市', badge: '韓國超市', bg: '#F2F4F7', name: 'Ottogi 東大門一隻雞刀削麵拉麵', krName: '오뚜기 동대문식 닭한마리 칼국수 (4개입)', tags: ['濃郁蒜香雞湯', '寬版Q彈刀削麵', '還原東大門名店'], desc: '神還原首爾東大門排隊名店「陳玉華一隻雞」風味！清甜濃郁的蒜香雞白湯頭搭配寬扁滑順刀削麵體，冬日暖胃必囤。', stamped: false },
+            { id: 'ottogisesameramen', store: '超市', badge: '韓國超市', bg: '#FDF3D7', name: '不倒翁 芝麻開門熱辣拉麵', krName: '오뚜기 열려라 참깨라면 (4개입)', tags: ['香辣過癮', '內附蓬鬆蛋花塊', '濃郁芝麻油包'], desc: '經典芝麻拉麵升級版「熱辣版」！將招牌蓬鬆蛋花塊與香濃芝麻油結合火辣湯頭，香辣夠味又帶有迷人芝麻焦香。', stamped: false },
+            { id: 'ogranola', store: '超市', badge: '韓國超市', bg: '#EBF1FA', name: 'O! Granola Oat 格蘭諾拉燕麥脆片', krName: '마켓오 네이처 오!그래놀라 오트 (통넛츠/리얼초콜릿)', tags: ['高含量整顆燕麥', '香脆綜合堅果', '優格牛奶神隊友'], desc: '韓國 Market O Nature 超人氣健康早餐麥片！烘焙得金黃酥脆的整顆燕麥搭配飽滿堅果或濃郁黑巧克力，單吃或配希臘優格都超讚。', stamped: false },
             { id: 'trufflejamon', store: '超市', badge: '韓國超市', bg: '#EAE8E4', name: '黑白大廚 黑松露火腿洋芋條', krName: '블랙트러플 하몽 포테이토 스틱 (BLACK Truffle JAMON)', tags: ['拿坡里黑手黨代言', '黑松露起司', '西班牙生火腿'], desc: '《黑白大廚》冠軍權聖晙主廚代言！濃郁義大利黑松露起司香氣結合西班牙生火腿鹹香，口感酥脆超適合配啤酒。', stamped: false },
             { id: 'dongwongim', store: '超市', badge: '韓國超市', bg: '#F8EFE6', name: '東遠 兩班海苔脆片', krName: '동원 양반 김부각 (오리지널/마늘/새우)', tags: ['100%韓國海苔', '糯米酥炸', '原味/蒜香/鮮蝦'], desc: '韓國銷售第一的國民海苔脆片！嚴選韓國產海苔塗上 100% 糯米漿酥炸，共有原味、大蒜、鮮蝦三種超涮嘴口味。', stamped: false },
             { id: 'daecheongim', store: '超市', badge: '韓國超市', bg: '#F3EFE6', name: '大川海苔 罐裝頭水海苔', krName: '대천김 곱창김 캔 (30g)', tags: ['極品頭水紫菜', '防潮圓筒鐵罐', '酥脆鹹香'], desc: '選用韓國珍貴「頭水紫菜（곱창김）」烘烤，口感比一般海苔更厚實脆口、麻油香氣十足，鐵罐裝放行李不怕壓碎！', stamped: false },
-            { id: 'delightbagel', store: 'Olive young', badge: 'Olive Young', bg: '#F5EFE6', name: 'Delight Project 貝果脆片', krName: '딜라이트 프로젝트 베이글칩 (Bagel Chips)', tags: ['Olive Young必買', '低卡烘焙', '大蒜奶油/玉米濃湯'], desc: 'Olive Young 霸榜第一名伴手禮零食！將熟成的貝果切薄片烘烤至極致酥脆，必買大蒜奶油、玉米濃湯、蜂蜜奶油與巧克肉桂口味。', stamped: false },
-            { id: 'daisomold', store: '大創', badge: '韓國大創', bg: '#E5F2F8', name: '大創 變色泡沫黴菌清潔噴霧', krName: '다이소 컬러로 확인하는 폼타입 크리너 (550ml)', tags: ['藍泡變白泡', '550ml大容量', '浴室除霉去垢'], desc: '專為浴室、磁磚縫隙、窗台設計！噴出藍色泡沫待轉為白色後沖洗擦拭即可強力去除頑固黴菌與水垢。', stamped: false },
-            { id: 'daisobattery', store: '大創', badge: '韓國大創', bg: '#E8EFF7', name: '大創 NEOCELL 長效鹼性電池', krName: '다이소 네오셀 알카라인 건전지 (16개입)', tags: ['16入₩3,000', '超持久耐用', '網友激推CP值'], desc: '網友激推能用超久的韓國大創神級消耗品！整盒 16 顆只要 ₩3,000（AAA/AA皆有），電力持久、高耗電產品也超耐撐。', stamped: false }
+            { id: 'delightbagel', store: 'Olive young', badge: 'Olive Young', bg: '#F5EFE6', name: 'Delight Project 貝果脆片', krName: '딜라이트 프로젝트 베이글칩 (Bagel Chips)', tags: ['Olive Young必買', '低卡烘焙', '大蒜奶油/玉米濃湯'], desc: 'Olive Young 霸榜第一名伴手禮零食！將熟成的貝果切薄片烘烤至極致酥脆，必買大蒜奶油、玉米濃湯、蜂蜜奶油與巧克肉桂口味。', stamped: false }
         ];
 
-        const SHOPPING_STORAGE_KEY = 'busan_v2_shopping_clean_v13';
+        const SHOPPING_STORAGE_KEY = 'busan_v2_shopping_clean_v16';
         let savedShop = JSON.parse(localStorage.getItem(SHOPPING_STORAGE_KEY) || 'null');
         let shoppingItems = JSON.parse(JSON.stringify(DEFAULT_SHOPPING_DATA));
         if (Array.isArray(savedShop)) {
@@ -5717,6 +6307,135 @@
         setInterval(() => {
             fetchCloudExpenses();
         }, 10000);
+
+        // ==================== 西面商圈逛街地圖（依截圖擴大範圍） ====================
+        const SEOMYEON_SVG_BG = `
+            <svg class="sm-svg-bg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+                <rect width="400" height="300" fill="#F6F2E9"/>
+                <!-- 樂天百貨區塊與公園 -->
+                <rect x="48" y="48" width="58" height="62" rx="6" fill="#EBE5D9" stroke="#DFD7C8" stroke-width="1"/>
+                <text x="77" y="81" font-size="6.5" fill="#8C827A" text-anchor="middle" font-weight="700">樂天百貨</text>
+                <!-- 街道格網 -->
+                <path d="M 0 44 L 400 44" stroke="#FFFFFF" stroke-width="14"/>
+                <path d="M 164 0 L 164 300" stroke="#FFFFFF" stroke-width="16"/>
+                <path d="M 164 106 L 164 300" stroke="#F7E4A6" stroke-width="4" opacity="0.7"/>
+                <path d="M 0 112 L 400 112" stroke="#FFFFFF" stroke-width="8"/>
+                <path d="M 0 166 L 400 166" stroke="#FFFFFF" stroke-width="8"/>
+                <path d="M 0 222 L 400 222" stroke="#FFFFFF" stroke-width="8"/>
+                <path d="M 118 44 L 118 300" stroke="#FFFFFF" stroke-width="7"/>
+                <path d="M 232 44 L 232 300" stroke="#FFFFFF" stroke-width="7"/>
+                <path d="M 294 44 L 294 300" stroke="#FFFFFF" stroke-width="7"/>
+                <path d="M 358 44 L 358 300" stroke="#FFFFFF" stroke-width="12"/>
+                <!-- 地鐵 1 號線 (橘) & 2 號線 (綠) -->
+                <path d="M 0 44 L 315 44 Q 358 44 358 95 L 358 300" stroke="#33A852" stroke-width="2.5" stroke-dasharray="5 3" fill="none" opacity="0.6"/>
+                <path d="M 164 0 L 164 90" stroke="#F37321" stroke-width="3" fill="none" opacity="0.7"/>
+                <!-- 捷運站標籤 -->
+                <rect x="139" y="32" width="50" height="22" rx="11" fill="#383431"/>
+                <text x="164" y="46" font-size="9" fill="#FFFFFF" text-anchor="middle" font-weight="700">西面站</text>
+                <rect x="336" y="196" width="44" height="20" rx="10" fill="#33A852"/>
+                <text x="358" y="209" font-size="8.2" fill="#FFFFFF" text-anchor="middle" font-weight="700">田浦站</text>
+            </svg>
+        `;
+
+        const SEOMYEON_SHOPS = [
+            { id: 'sm1', name: 'Olive Young', shortName: 'Olive', kr: '올리브영', cat: '美妝藥局', color: '#7FA98B', x: 18, y: 20, feature: '韓國必逛藥妝旗艦，美妝保養、面膜零食一站買齊', naver: 'https://naver.me/xUZsGX7S', visited: false },
+            { id: 'sm2', name: '西面 365 藥局', shortName: '365藥局', kr: '서면365약국', cat: '美妝藥局', color: '#7FA98B', x: 35, y: 27, feature: '西面大型藥局，可採買痘痘藥、除疤膏與保健品', naver: 'https://naver.me/xUZsGX7S', visited: false },
+            { id: 'sm3', name: '83 獬豸烤肉', shortName: '83獬豸', kr: '83해치', cat: '美食', color: '#E0B456', x: 56, y: 22, feature: '招牌厚切豬五花、秘製豬肋排，全程專人代烤', naver: 'https://naver.me/xUZsGX7S', visited: false },
+            { id: 'sm4', name: '大創 DAISO', shortName: '大創', kr: '다이소', cat: '逛街', color: '#E0959E', x: 40, y: 54, feature: '平價美妝與生活雜貨天堂，推薦棉片、抹布與去漬筆', naver: 'https://naver.me/xUZsGX7S', visited: false },
+            { id: 'sm5', name: 'Musinsa Standard', shortName: 'Musinsa', kr: '무신사 스탠다드', cat: '逛街', color: '#E0959E', x: 46, y: 53, feature: '韓國人氣簡約服飾品牌，質感基本款與男女裝好逛', naver: 'https://naver.me/xUZsGX7S', visited: false },
+            { id: 'sm6', name: 'Blue Elephant', shortName: 'Blue Ele.', kr: '블루엘리펀트', cat: '逛街', color: '#E0959E', x: 54, y: 42, feature: '平價質感墨鏡與眼鏡店，被譽為小 Gentle Monster', naver: 'https://naver.me/xUZsGX7S', visited: false },
+            { id: 'sm7', name: 'SPAO', shortName: 'SPAO', kr: '스파오', cat: '逛街', color: '#E0959E', x: 60, y: 55, feature: '韓國國民平價休閒服飾，常有聯名睡衣與保暖單品', naver: 'https://naver.me/xUZsGX7S', visited: false },
+            { id: 'sm8', name: 'All Sunday 貝果', shortName: 'All Sunday', kr: '올선데이 베이글', cat: '美食', color: '#E0B456', x: 52, y: 69, feature: '招牌鹽奶油貝果、青蔥奶油乳酪貝果，口感 Q 彈', naver: 'https://naver.me/xUZsGX7S', visited: false },
+            { id: 'sm9', name: 'OOZY Coffee', shortName: 'OOZY', kr: '우지커피', cat: '美食', color: '#E0B456', x: 58, y: 68, feature: '平價大杯手搖咖啡，推薦石榴冰茶、草莓拿鐵', naver: 'https://naver.me/xUZsGX7S', visited: false },
+            { id: 'sm10', name: '東大門獵奇辣炒年糕', shortName: '獵奇年糕', kr: '동대문엽기떡볶이', cat: '美食', color: '#E0B456', x: 66, y: 67, feature: '推薦玫瑰奶油辣炒年糕＋中國寬粉＋雙倍起司', naver: 'https://naver.me/xUZsGX7S', visited: false },
+            { id: 'sm11', name: 'AVIVERE 選物店', shortName: 'AVIVERE', kr: '아비베르', cat: '逛街', color: '#E0959E', x: 70, y: 52, feature: '文青風格服飾與飾品選物，質感配件很好挖寶', naver: 'https://naver.me/xUZsGX7S', visited: false },
+            { id: 'sm12', name: 'SCENTICA 香氛', shortName: 'SCENTICA', kr: '센티카', cat: '逛街', color: '#E0959E', x: 85, y: 53, feature: '田浦周邊質感香氛品牌，適合挑選擴香與護手霜', naver: 'https://naver.me/xUZsGX7S', visited: false },
+            { id: 'sm13', name: '李在模披薩', shortName: '李在模', kr: '이재모피자', cat: '美食', color: '#E0B456', x: 90, y: 44, feature: '釜山必吃傳奇披薩，招牌雙重起司餅皮超牽絲', naver: 'https://naver.me/xUZsGX7S', visited: false },
+            { id: 'sm14', name: 'Puraduk 炸雞', shortName: 'Puraduk', kr: '푸라닭치킨', cat: '美食', color: '#E0B456', x: 72, y: 88, feature: '推薦烤玉米起司炸雞、青陽辣椒美乃滋無骨炸雞', naver: 'https://naver.me/xUZsGX7S', visited: false },
+            { id: 'sm15', name: '安木豬肉湯飯', shortName: '安木湯飯', kr: '안목', cat: '美食', color: '#E0B456', x: 36, y: 90, feature: '米其林必比登推薦，招牌濃郁豬肉湯飯與白切肉', naver: 'https://naver.me/xUZsGX7S', visited: false }
+        ];
+
+        let seomyeonFilter = 'ALL';
+        let selectedSeomyeonId = 'sm4';
+
+        function setSeomyeonFilter(cat, el) {
+            seomyeonFilter = cat;
+            document.querySelectorAll('#seomyeonFilterRow .sm-filter-chip').forEach(c => c.classList.remove('active'));
+            if (el) el.classList.add('active');
+            renderSeomyeonMap();
+        }
+
+        function selectSeomyeonShop(id) {
+            selectedSeomyeonId = id;
+            renderSeomyeonMap();
+        }
+
+        function toggleSeomyeonVisited(id, e) {
+            e.stopPropagation();
+            const shop = SEOMYEON_SHOPS.find(s => s.id === id);
+            if (shop) {
+                shop.visited = !shop.visited;
+                renderSeomyeonMap();
+            }
+        }
+
+        function renderSeomyeonMap() {
+            const stage = document.getElementById('seomyeonMapStage');
+            const selBar = document.getElementById('seomyeonSelectedBar');
+            const listEl = document.getElementById('seomyeonShopList');
+            if (!stage || !selBar || !listEl) return;
+
+            const filtered = SEOMYEON_SHOPS.filter(s => seomyeonFilter === 'ALL' || s.cat === seomyeonFilter);
+
+            let pinsHtml = '';
+            filtered.forEach((shop, idx) => {
+                const isActive = shop.id === selectedSeomyeonId;
+                pinsHtml += `
+                    <div class="sm-pin ${isActive ? 'active' : ''} ${shop.visited ? 'visited' : ''}"
+                         style="left:${shop.x}%; top:${shop.y}%; --pin-color:${shop.color};"
+                         onclick="selectSeomyeonShop('${shop.id}')">
+                        <div class="sm-pin-dot"><span class="sm-pin-num">${idx + 1}</span></div>
+                        <div class="sm-pin-label">${shop.shortName || shop.name}</div>
+                    </div>
+                `;
+            });
+            stage.innerHTML = SEOMYEON_SVG_BG + pinsHtml;
+
+            const selShop = SEOMYEON_SHOPS.find(s => s.id === selectedSeomyeonId) || filtered[0];
+            if (selShop) {
+                selBar.innerHTML = `
+                    <div class="sm-sel-info">
+                        <div class="sm-sel-title">${selShop.name} <span style="font-size:0.72rem; color:var(--accent-warm); font-weight:600;">${selShop.kr}</span></div>
+                        <div class="sm-sel-desc">${selShop.feature}</div>
+                    </div>
+                    <a class="sm-btn-naver-go" href="${selShop.naver}" target="_blank" rel="noopener noreferrer">導航 ↗</a>
+                `;
+            }
+
+            listEl.innerHTML = filtered.map((shop, idx) => `
+                <div class="sm-shop-row ${shop.id === selectedSeomyeonId ? 'active' : ''} ${shop.visited ? 'visited' : ''}"
+                     style="--row-color:${shop.color};"
+                     onclick="selectSeomyeonShop('${shop.id}')">
+                    <div class="sm-row-top">
+                        <div class="sm-row-left">
+                            <div class="sm-index-badge">${idx + 1}</div>
+                            <div>
+                                <div class="sm-name-zh">${shop.name}</div>
+                                <div class="sm-name-kr">${shop.kr}</div>
+                                <div class="sm-feature">${shop.feature}</div>
+                            </div>
+                        </div>
+                        <button type="button" class="sm-check-btn" onclick="toggleSeomyeonVisited('${shop.id}', event)">
+                            ${shop.visited ? '✓ 已逛' : '打卡'}
+                        </button>
+                    </div>
+                    <div class="sm-row-bottom">
+                        <span class="sm-cat-tag">${shop.cat}</span>
+                        <a class="sm-naver-sm" href="${shop.naver}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Naver 導航 ↗</a>
+                    </div>
+                </div>
+            `).join('');
+        }
 
         function copyText(id) {
             const el = document.getElementById(id);
