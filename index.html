@@ -3799,6 +3799,23 @@
             }
         }
 
+        // 安全寫入 localStorage JSON（避免私密瀏覽模式或空間已滿時拋錯中斷流程）
+        function safeWriteStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {}
+        }
+
+        // HTML 特殊字元跳脫（防止記帳項目輸入符號導致跑版或 XSS）
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         let headerAnimTl = null;
 
         function playOnceBounce() {
@@ -4243,12 +4260,12 @@
             1: [
                 { time: '05:30', category: 'TRANSPORT', icon: SVG_ICONS.train, title: '家 ➔ 台中機場', desc: '機場接送' },
                 { time: '08:00', category: 'FLIGHT', icon: SVG_ICONS.plane, title: '出發 (JX310)', desc: '台中 ➔ 11:15 抵達 釜山' },
-                { time: '11:30', category: 'EXPERIENCE', icon: SVG_ICONS.pin, title: '辦理 SES 快速通關', desc: '2F 出境大廳 Check-in D區右方' },
+                { time: '11:30', category: 'EXPERIENCE', icon: SVG_ICONS.pin, title: '辦理 SES 快速通關', desc: '2F 出境大廳 Check-in D區右方<br>12:00–13:00 午休不受理' },
                 { time: '12:15', category: 'TRANSPORT', icon: SVG_ICONS.train, title: '前往海雲臺', desc: '機場巴士 3號月台 ❘ 票價：₩9,500/人', highlight: true, sheetId: 'haeundae' },
-                { time: '13:30', category: 'FOOD', icon: SVG_ICONS.food, title: '廣安木烤肉', desc: '' },
+                { time: '13:30', category: 'FOOD', icon: SVG_ICONS.food, title: '廣安木烤肉', desc: '15:00–16:30 休息' },
                 { time: '15:00', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '海雲台/海理團路逛街', desc: '點擊查看海雲台/海理團路逛街地圖', sheetId: 'map:haeundae' },
                 { time: '16:30', category: 'SHOPPING', icon: SVG_ICONS.shop, title: 'E-MART 海雲臺店', desc: '', metro: '海雲台 → 中洞 7號出口', metroName: '釜山2號線', metroColor: 'var(--metro-line-2)' },
-                { time: '17:30', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '海雲臺市場', desc: '海鮮蔥餅、名品糖餅' },
+                { time: '17:30', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '海雲臺市場', desc: '' },
                 { time: '19:30', category: 'FOOD', icon: SVG_ICONS.food, title: '東大門獵奇辣炒年糕', desc: '推薦 玫瑰奶油辣炒年糕+寬粉+起司' },
                 { time: '住宿資訊', isLabelTime: true, category: 'HOTEL', icon: SVG_ICONS.hotel, title: 'L7 海雲臺', desc: '點擊查看飯店地址與入住時間', sheetId: 'l7hotel' }
             ],
@@ -4256,12 +4273,12 @@
                 { time: '09:00', category: 'FOOD', icon: SVG_ICONS.food, title: '極東豬肉湯飯', desc: '' },
                 { time: '10:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'Strut Coffee / Mega Coffee', desc: '推薦 千層蛋塔' },
                 { time: '11:00', category: 'TRANSPORT', icon: SVG_ICONS.train, title: '天空膠囊列車', desc: '尾浦 ➔ 青沙浦 ❘ 11:00~11:30 第六場（3人票）', highlight: true, sheetId: 'skycapsule' },
-                { time: '11:00', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '灌籃高手平交道 / 天空步道', desc: '' },
+                { time: '11:40', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '灌籃高手平交道 / 天空步道', desc: '' },
                 { time: '12:00', category: 'FOOD', icon: SVG_ICONS.food, title: '道熙家', desc: '推薦 綜合烤海鮮' },
                 { time: '14:00', category: 'ENTERTAINMENT', icon: SVG_ICONS.car, title: 'Skyline Luge 斜坡滑車', desc: '' },
                 { time: '16:00', category: 'SHOPPING', icon: SVG_ICONS.shop, title: 'Lotte Outlet', desc: '' },
                 { time: '17:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'Solsot 釜飯', desc: '推薦牛排、鮭魚釜飯' },
-                { time: '21:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'Puraduk 炸雞', desc: '推薦 烤玉米起司口味' }
+                { time: '21:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'Puradak 炸雞', desc: '推薦 烤玉米起司口味' }
             ],
             3: [
                 { time: '09:30', category: 'FOOD', icon: SVG_ICONS.food, title: 'Working Holiday', desc: '推薦 Galette、濃湯' },
@@ -4275,20 +4292,19 @@
             4: [
                 { time: '10:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'All Sunday', desc: '買完先回飯店放' },
                 { time: '10:30', category: 'FOOD', icon: SVG_ICONS.food, title: 'OOZY Coffee', desc: '推薦 石榴冰茶' },
-                { time: '12:00', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '白淺灘文化村', desc: '' },
-                { time: '14:00', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: 'Arte Museum', desc: '' },
-                { time: '15:30', category: 'FOOD', icon: SVG_ICONS.food, title: 'Momos Coffee', desc: '推薦 無花果奶油乳酪麵包' },
+                { time: '12:00', category: 'FOOD', icon: SVG_ICONS.food, title: '李在模披薩', desc: '推薦 雙重起司餅皮' },
+                { time: '13:30', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '南浦洞 / 國際市場逛街', desc: '點擊查看南浦洞 / 國際市場逛街地圖', sheetId: 'map:nampo' },
                 { time: '17:00', category: 'FOOD', icon: SVG_ICONS.food, title: '石雞', desc: '' },
                 { time: '18:30', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '廣安里逛街', desc: '點擊查看廣安里逛街地圖', sheetId: 'map:gwangalli' },
                 { time: '21:00', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '廣安里 M 無人機燈光秀', desc: '21:00' }
             ],
             5: [
                 { time: '09:00', category: 'FOOD', icon: SVG_ICONS.food, title: 'Isaac Toast', desc: '' },
-                { time: '10:00', category: 'TRANSPORT', icon: SVG_ICONS.train, title: '前往松島', desc: '', metro: '西面 ➔ 札嘎其，轉搭計程車', metroName: '釜山1號線', metroColor: 'var(--metro-line-1)' },
-                { time: '10:30', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '松島海上纜車', desc: '' },
-                { time: '12:30', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '甘川洞文化村', desc: '襪子店、拍照打卡' },
-                { time: '14:30', category: 'FOOD', icon: SVG_ICONS.food, title: '李在模披薩', desc: '推薦 雙重起司餅皮' },
-                { time: '16:00', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '南浦洞逛街', desc: '點擊查看南浦洞逛街地圖', sheetId: 'map:nampo' },
+                { time: '10:00', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '甘川洞文化村', desc: '襪子店、拍照打卡' },
+                { time: '12:00', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '松島海上纜車', desc: '' },
+                { time: '13:30', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: '白淺灘文化村', desc: '' },
+                { time: '15:00', category: 'SIGHTSEEING', icon: SVG_ICONS.pin, title: 'Arte Museum', desc: '' },
+                { time: '16:30', category: 'FOOD', icon: SVG_ICONS.food, title: 'Momos Coffee 影島店', desc: '推薦 無花果奶油乳酪麵包' },
                 { time: '19:00', category: 'SHOPPING', icon: SVG_ICONS.shop, title: '樂天超市 光復店', desc: '' }
             ],
             6: [
@@ -4641,14 +4657,14 @@
                             { id: 'hd_spacea', name: 'SPACE A 襪子店', shortName: 'SPACE A', kr: '스페이스에이', cat: '逛街', x: 78, y: 44, feature: '중동 1394-202（海雲台市場東側）款式超多又好買的平價質感襪子專賣店', alert: '約 11:00–21:00', naverQuery: '해운대 스페이스에이' },
                             { id: 'hd_hotteok', name: '名品糖餅（海雲台市場）', shortName: '名品糖餅', kr: '해운대 명품호떡', cat: '飲食', x: 80, y: 58, feature: '중동1로 38（海雲台市場內）必點蜂蜜堅果糖餅(꿀씨앗호떡)、起司堅果糖餅(치즈씨앗호떡)', alert: '⚠️ 每週三公休（Day1 適逢週三！12:00–23:00）', naverQuery: '해운대 명품호떡' },
                             { id: 'hd_samyeong', name: 'Sam Yeong Jubang', shortName: '三永廚房', kr: '삼영그릇 (삼영주방)', cat: '逛街', x: 74, y: 71, feature: '구남로41번길 5（海灘市場南端）老字號餐具廚具專賣，韓式不鏽鋼碗筷與陶瓷器皿超好逛', alert: '平日 09:00–22:00 / 五六至 23:00 / 週日 12:00–22:00', naverQuery: '해운대 삼영주방' },
-                            { id: 'hd_yoajung', name: 'Yoajung 優格冰', shortName: 'Yoajung', kr: '요아정 해운대점', cat: '飲食', x: 84, y: 84, feature: '招牌優格冰＋整塊蜂巢蜜(벌집꿀)＋脆片（實際門市位於海雲台區佐洞／萇山站側，建議搭2號線或外送）', alert: '依分店時段（多營業至深夜）', naverQuery: '요아정 해운대점' }
+                            { id: 'hd_yoajung', name: 'Yoajung 優格冰', shortName: 'Yoajung', kr: '요아정 해운대점', cat: '飲食', x: 87, y: 79, feature: '招牌優格冰＋整塊蜂巢蜜(벌집꿀)＋脆片（實際門市位於海雲台區佐洞／萇山站側，建議搭2號線或外送）', alert: '依分店時段（多營業至深夜）', naverQuery: '요아정 해운대점' }
                         ]
                     }
                 ]
             },
             nampo: {
                 title: '南浦洞 / BIFF / 國際市場地圖（남포동）',
-                time: '16:00',
+                time: '13:30',
                 zones: [
                     {
                         tabLabel: '① 光復路時尚街',
@@ -4723,7 +4739,7 @@
                         </svg>`,
                         shops: [
                             // 依實際門牌：신창동3가 27-1(棉被168) / 신창동4가 56-4(永一) / 국제시장2길 25(大明) / 광복로39번길 21-1(新昌吐司) / 남포동3가 15(昇基糖餅)
-                            { id: 'np_168', name: '棉被168', shortName: '棉被168', kr: '이불168 (국제시장)', cat: '逛街', x: 46, y: 34, feature: '신창동3가 27-1，國際市場人氣棉被店，多款四季被、天絲冰絲被可真空壓縮帶回台灣', alert: '⚠️ 18:30 關門（09:30–18:30）Day5 為第3週週日請留意公休', naverQuery: '국제시장 이불168' },
+                            { id: 'np_168', name: '棉被168', shortName: '棉被168', kr: '이불168 (국제시장)', cat: '逛街', x: 46, y: 34, feature: '신창동3가 27-1，國際市場人氣棉被店，多款四季被、天絲冰絲被可真空壓縮帶回台灣', alert: '⚠️ 18:30 關門（09:30–18:30）', naverQuery: '국제시장 이불168' },
                             { id: 'np_yeongil', name: '永一寢具', shortName: '永一寢具', kr: '영일침구 (국제시장)', cat: '逛街', x: 62, y: 39, feature: '신창동4가 56-4，老字號口碑寢具社，價格實在、協助免費真空壓縮打包', alert: '⚠️ 18:30 關門！每週三公休（10:00–18:30）', naverQuery: '국제시장 영일침구' },
                             { id: 'np_daemyeong', name: '大明寢具', shortName: '大明寢具', kr: '대명침구 (대명가방)', cat: '逛街', x: 78, y: 35, feature: '국제시장2길 25（轉角處）人氣棉被毯子店，親膚毛毯可真空壓縮省行李空間', alert: '⚠️ 約 19:00 關門！留意週日公休', naverQuery: '국제시장 대명가방' },
                             { id: 'np_sinchang', name: '新昌吐司', shortName: '新昌吐司', kr: '신창토스트', cat: '飲食', x: 74, y: 56, feature: '광복로39번길 21-1（國際市場 7-11 巷內）老字號鐵板奶油蔬菜蛋吐司配現打果汁', alert: '⚠️ 17:30 關門！每週三公休（07:00–17:30）', naverQuery: '국제시장 신창토스트' },
@@ -4857,7 +4873,7 @@
         function toggleShoppingVisited(id, e) {
             if (e) e.stopPropagation();
             smVisitedMap[id] = !smVisitedMap[id];
-            localStorage.setItem(SM_VISITED_KEY, JSON.stringify(smVisitedMap));
+            safeWriteStorage(SM_VISITED_KEY, smVisitedMap);
             renderShoppingMapUI(0);
             showToast(smVisitedMap[id] ? '已打卡標記 ✓' : '已取消打卡');
         }
@@ -4886,10 +4902,15 @@
             const viewport = document.getElementById('smMapViewport');
             const activeSlide = document.getElementById('smMapSlideActive');
             if (viewport && activeSlide) {
+                // 清除先前未結束的滑動殘影，避免連續快點切換時疊影
+                viewport.querySelectorAll('.sm-map-ghost').forEach(el => {
+                    if (window.gsap) gsap.killTweensOf(el);
+                    el.remove();
+                });
                 const nextHtml = buildSmSlideHtml(zone);
                 if (slideDir && window.gsap) {
                     const ghost = document.createElement('div');
-                    ghost.className = 'sm-map-slide';
+                    ghost.className = 'sm-map-slide sm-map-ghost';
                     ghost.style.zIndex = '2';
                     ghost.style.pointerEvents = 'none';
                     ghost.innerHTML = activeSlide.innerHTML;
@@ -4973,7 +4994,7 @@
             const overlay = document.getElementById('haeundaeSheetOverlay');
             const backdrop = document.getElementById('haeundaeSheetBackdrop');
             const panel = document.getElementById('haeundaeSheetPanel');
-            if (!overlay || !backdrop || !panel || !window.gsap) return;
+            if (!overlay || !backdrop || !panel) return;
 
             panel.querySelectorAll('.sheet-view').forEach(view => {
                 view.style.display = 'none';
@@ -4995,6 +5016,16 @@
             document.body.style.overflow = 'hidden';
 
             const staggerItems = activeView ? activeView.querySelectorAll('.sheet-stagger-item') : panel.querySelectorAll('.sheet-stagger-item');
+            // 離線或 GSAP 載入失敗時的直接顯示備援
+            if (!window.gsap) {
+                backdrop.style.opacity = '1';
+                panel.style.transform = '';
+                staggerItems.forEach(item => {
+                    item.style.opacity = '1';
+                    item.style.transform = '';
+                });
+                return;
+            }
             if (sheetTl) sheetTl.kill();
 
             gsap.set(backdrop, { opacity: 0 });
@@ -5025,7 +5056,15 @@
             const overlay = document.getElementById('haeundaeSheetOverlay');
             const backdrop = document.getElementById('haeundaeSheetBackdrop');
             const panel = document.getElementById('haeundaeSheetPanel');
-            if (!overlay || !backdrop || !panel || !window.gsap) return;
+            if (!overlay || !backdrop || !panel) return;
+
+            if (!window.gsap) {
+                overlay.classList.remove('open');
+                document.body.style.overflow = '';
+                backdrop.style.opacity = '';
+                panel.style.transform = '';
+                return;
+            }
 
             if (sheetTl) sheetTl.kill();
             sheetTl = gsap.timeline({
@@ -5324,7 +5363,7 @@
                 if (Array.isArray(rawList)) {
                     const normalized = rawList.map(normalizeItem).filter(Boolean);
                     expenses = normalized;
-                    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(expenses));
+                    safeWriteStorage(LOCAL_STORAGE_KEY, expenses);
                     renderExpenses();
                 }
             } catch (e) {
@@ -5425,7 +5464,7 @@
 
             isWritingLock = true;
             expenses.push(newExp);
-            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(expenses));
+            safeWriteStorage(LOCAL_STORAGE_KEY, expenses);
             renderExpenses();
 
             document.getElementById('accItem').value = '';
@@ -5461,7 +5500,7 @@
 
             isWritingLock = true;
             expenses.splice(resolvedIndex, 1);
-            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(expenses));
+            safeWriteStorage(LOCAL_STORAGE_KEY, expenses);
             renderExpenses();
             showToast('雲端同步刪除中...');
 
@@ -5506,13 +5545,16 @@
                 const krwVal = parseFloat(exp.krw) || 0;
                 const twdVal = parseFloat(exp.twd) || Math.round(krwVal * RATE);
                 totalKrw += krwVal;
+                const safeDay = escapeHtml(exp.day);
+                const safePayer = escapeHtml(exp.payer);
+                const safeItem = escapeHtml(exp.item);
                 const div = document.createElement('div');
                 div.className = 'expense-card-item';
                 div.innerHTML = `
                     <div class="expense-left">
                         <div class="expense-title-row">
-                            <span class="day-chip day-chip-${exp.day}">${exp.day}</span>
-                            <span class="expense-name">${exp.item}</span>
+                            <span class="day-chip day-chip-${safeDay}">${safeDay}</span>
+                            <span class="expense-name">${safeItem}</span>
                         </div>
                         <button type="button" class="btn-hold-del" title="長按 1.2 秒刪除">
                             <span class="hold-fill"></span>
@@ -5520,7 +5562,7 @@
                         </button>
                     </div>
                     <div class="expense-right">
-                        <div class="payer-tag payer-tag-${exp.payer}">${exp.payer}</div>
+                        <div class="payer-tag payer-tag-${safePayer}">${safePayer}</div>
                         <div class="expense-krw">₩ ${Number(krwVal).toLocaleString()}</div>
                         <div class="expense-twd">約 NT$ ${Number(twdVal).toLocaleString()}</div>
                     </div>
@@ -6223,7 +6265,7 @@
                 if (found && typeof found.stamped === 'boolean') item.stamped = found.stamped;
             });
         }
-        localStorage.setItem(SHOPPING_STORAGE_KEY, JSON.stringify(shoppingItems));
+        safeWriteStorage(SHOPPING_STORAGE_KEY, shoppingItems);
 
         let currentShopStoreFilter = 'ALL';
 
@@ -6364,7 +6406,7 @@
                         longPressTriggered = true;
                         card.classList.remove('holding-press');
                         shoppingItems[idx].stamped = !shoppingItems[idx].stamped;
-                        localStorage.setItem(SHOPPING_STORAGE_KEY, JSON.stringify(shoppingItems));
+                        safeWriteStorage(SHOPPING_STORAGE_KEY, shoppingItems);
                         card.classList.toggle('stamped', shoppingItems[idx].stamped);
                         updateCheckinBadges();
 
@@ -6551,7 +6593,7 @@
                 note: 'CU 超商聯名 All The Ugly Cookie 爆紅甜點！Q彈濃郁可可外皮內塞滿 26% 酥脆中東麵線（Kadaif）與 100% 義大利開心果醬，咬下卡滋作響。'
             },
             {
-                name: 'Puraduk 炸雞',
+                name: 'Puradak 炸雞',
                 krName: '푸라닭치킨 (PuraDak)',
                 category: '速食',
                 checked: false,
@@ -6660,11 +6702,12 @@
         let checkinItems = JSON.parse(JSON.stringify(DEFAULT_CHECKIN_DATA));
         if (Array.isArray(savedFood)) {
             checkinItems.forEach(item => {
-                const found = savedFood.find(f => f.name === item.name);
+                // 相容舊版拼法「Puraduk 炸雞」，保留先前已勾選狀態
+                const found = savedFood.find(f => f.name === item.name || (item.name === 'Puradak 炸雞' && f.name === 'Puraduk 炸雞'));
                 if (found && typeof found.checked === 'boolean') item.checked = found.checked;
             });
         }
-        localStorage.setItem(CHECKIN_STORAGE_KEY, JSON.stringify(checkinItems));
+        safeWriteStorage(CHECKIN_STORAGE_KEY, checkinItems);
 
         let currentFoodCategoryFilter = 'ALL';
 
@@ -6782,7 +6825,7 @@
         function toggleFoodCheck(idx) {
             if (!checkinItems[idx]) return;
             checkinItems[idx].checked = !checkinItems[idx].checked;
-            localStorage.setItem(CHECKIN_STORAGE_KEY, JSON.stringify(checkinItems));
+            safeWriteStorage(CHECKIN_STORAGE_KEY, checkinItems);
             renderFoodPocketList();
         }
 
