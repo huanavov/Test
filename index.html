@@ -9,8 +9,226 @@
     <meta property="og:description" content="2027 釜山 Family Trip。Bu想San班，就去釜山！">
     <meta property="og:url" content="https://huanavov.github.io/Hua/">
     <meta property="og:type" content="website">
-    <!-- Apple Touch Icon -->
-    <link id="appleTouchIcon" rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23F6F2EA'/><circle cx='22' cy='26' r='7' fill='%23F2CBCB' opacity='0.75'/><path d='M 62 24 Q 67 20 72 24 Q 77 20 82 24' stroke='%238C8278' stroke-width='2' stroke-linecap='round' fill='none'/><path d='M0 64 Q 25 60 50 64 T 100 64 L 100 100 L 0 100 Z' fill='%236B9AC4' opacity='0.35'/><path d='M0 70 Q 25 66 50 70 T 100 70 L 100 100 L 0 100 Z' fill='%233B719F'/><path d='M0 78 Q 25 74 50 78 T 100 78 L 100 100 L 0 100 Z' fill='%2328537A'/><line x1='21' y1='58' x2='21' y2='80' stroke='%237D736A' stroke-width='2.6'/><line x1='51' y1='58' x2='51' y2='80' stroke='%237D736A' stroke-width='2.6'/><line x1='81' y1='58' x2='81' y2='80' stroke='%237D736A' stroke-width='2.6'/><path d='M 14 58 L 14 38 L 36 58 Z' fill='none' stroke='%238C8278' stroke-width='2.5'/><line x1='14' y1='46' x2='36' y2='58' stroke='%238C8278' stroke-width='1.5'/><path d='M 80 58 L 80 42 L 85 42 L 85 46 L 82.5 46 L 82.5 58' fill='%238C8278'/><circle cx='82.5' cy='37' r='3.2' fill='%23D96B53'/><line x1='12' y1='58' x2='89' y2='58' stroke='%235C544C' stroke-width='3'/><line x1='12' y1='60' x2='89' y2='60' stroke='%23B5A89E' stroke-width='1.2'/><rect x='31' y='47' width='18' height='10' rx='4' fill='%23D96B53'/><rect x='52' y='47' width='18' height='10' rx='4' fill='%23E6B84D'/><rect x='35' y='50' width='10' height='4' rx='1' fill='%23FFFFFF'/><rect x='56' y='50' width='10' height='4' rx='1' fill='%23FFFFFF'/><circle cx='36' cy='57.5' r='1.5' fill='%23222'/><circle cx='44' cy='57.5' r='1.5' fill='%23222'/><circle cx='57' cy='57.5' r='1.5' fill='%23222'/><circle cx='65' cy='57.5' r='1.5' fill='%23222'/></svg>">
+    <meta name="apple-mobile-web-app-title" content="釜山·冬日遊">
+    <!-- Favicon（供桌面瀏覽器分頁顯示原版圓角 SVG 圖示） -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23F6F2EA'/><circle cx='22' cy='26' r='7' fill='%23F2CBCB' opacity='0.75'/><path d='M 62 24 Q 67 20 72 24 Q 77 20 82 24' stroke='%238C8278' stroke-width='2' stroke-linecap='round' fill='none'/><path d='M0 64 Q 25 60 50 64 T 100 64 L 100 100 L 0 100 Z' fill='%236B9AC4' opacity='0.35'/><path d='M0 70 Q 25 66 50 70 T 100 70 L 100 100 L 0 100 Z' fill='%233B719F'/><path d='M0 78 Q 25 74 50 78 T 100 78 L 100 100 L 0 100 Z' fill='%2328537A'/><line x1='21' y1='58' x2='21' y2='80' stroke='%237D736A' stroke-width='2.6'/><line x1='51' y1='58' x2='51' y2='80' stroke='%237D736A' stroke-width='2.6'/><line x1='81' y1='58' x2='81' y2='80' stroke='%237D736A' stroke-width='2.6'/><path d='M 14 58 L 14 38 L 36 58 Z' fill='none' stroke='%238C8278' stroke-width='2.5'/><line x1='14' y1='46' x2='36' y2='58' stroke='%238C8278' stroke-width='1.5'/><path d='M 80 58 L 80 42 L 85 42 L 85 46 L 82.5 46 L 82.5 58' fill='%238C8278'/><circle cx='82.5' cy='37' r='3.2' fill='%23D96B53'/><line x1='12' y1='58' x2='89' y2='58' stroke='%235C544C' stroke-width='3'/><line x1='12' y1='60' x2='89' y2='60' stroke='%23B5A89E' stroke-width='1.2'/><rect x='31' y='47' width='18' height='10' rx='4' fill='%23D96B53'/><rect x='52' y='47' width='18' height='10' rx='4' fill='%23E6B84D'/><rect x='35' y='50' width='10' height='4' rx='1' fill='%23FFFFFF'/><rect x='56' y='50' width='10' height='4' rx='1' fill='%23FFFFFF'/><circle cx='36' cy='57.5' r='1.5' fill='%23222'/><circle cx='44' cy='57.5' r='1.5' fill='%23222'/><circle cx='57' cy='57.5' r='1.5' fill='%23222'/><circle cx='65' cy='57.5' r='1.5' fill='%23222'/></svg>">
+    <!-- Apple Touch Icon：iOS 加入主畫面不支援 SVG，改由下方同步 Canvas 腳本生成 180x180 不透明 PNG -->
+    <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180">
+    <script>
+        (function () {
+            // 依據原版 SVG 座標同步繪製 180x180 PNG 圖示，避免 iOS Safari 忽略 SVG 或將圓角透明區補成黑邊
+            function traceRoundRect(ctx, x, y, w, h, r) {
+                ctx.beginPath();
+                ctx.moveTo(x + r, y);
+                ctx.lineTo(x + w - r, y);
+                ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+                ctx.lineTo(x + w, y + h - r);
+                ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                ctx.lineTo(x + r, y + h);
+                ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+                ctx.lineTo(x, y + r);
+                ctx.quadraticCurveTo(x, y, x + r, y);
+                ctx.closePath();
+            }
+
+            function renderBusanIconPng(size, rounded) {
+                var canvas = document.createElement('canvas');
+                canvas.width = size;
+                canvas.height = size;
+                var ctx = canvas.getContext('2d');
+                if (!ctx) return '';
+
+                ctx.scale(size / 100, size / 100);
+
+                // iOS 主畫面圖示由系統裁切圓角，須使用滿版不透明背景；瀏覽器分頁備援則裁切圓角
+                if (rounded) {
+                    traceRoundRect(ctx, 0, 0, 100, 100, 22);
+                    ctx.clip();
+                }
+
+                // 奶油底色
+                ctx.fillStyle = '#F6F2EA';
+                ctx.fillRect(0, 0, 100, 100);
+
+                // 左上淡粉太陽
+                ctx.save();
+                ctx.globalAlpha = 0.75;
+                ctx.fillStyle = '#F2CBCB';
+                ctx.beginPath();
+                ctx.arc(22, 26, 7, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                // 右上海鷗
+                ctx.strokeStyle = '#8C8278';
+                ctx.lineWidth = 2;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(62, 24);
+                ctx.quadraticCurveTo(67, 20, 72, 24);
+                ctx.quadraticCurveTo(77, 20, 82, 24);
+                ctx.stroke();
+
+                // 三層海浪（對應原版 SVG Q 曲線與 T 平滑反射控制點）
+                ctx.save();
+                ctx.globalAlpha = 0.35;
+                ctx.fillStyle = '#6B9AC4';
+                ctx.beginPath();
+                ctx.moveTo(0, 64);
+                ctx.quadraticCurveTo(25, 60, 50, 64);
+                ctx.quadraticCurveTo(75, 68, 100, 64);
+                ctx.lineTo(100, 100);
+                ctx.lineTo(0, 100);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+
+                ctx.fillStyle = '#3B719F';
+                ctx.beginPath();
+                ctx.moveTo(0, 70);
+                ctx.quadraticCurveTo(25, 66, 50, 70);
+                ctx.quadraticCurveTo(75, 74, 100, 70);
+                ctx.lineTo(100, 100);
+                ctx.lineTo(0, 100);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#28537A';
+                ctx.beginPath();
+                ctx.moveTo(0, 78);
+                ctx.quadraticCurveTo(25, 74, 50, 78);
+                ctx.quadraticCurveTo(75, 82, 100, 78);
+                ctx.lineTo(100, 100);
+                ctx.lineTo(0, 100);
+                ctx.closePath();
+                ctx.fill();
+
+                // 三根橋墩
+                ctx.strokeStyle = '#7D736A';
+                ctx.lineWidth = 2.6;
+                ctx.lineCap = 'butt';
+                [21, 51, 81].forEach(function (px) {
+                    ctx.beginPath();
+                    ctx.moveTo(px, 58);
+                    ctx.lineTo(px, 80);
+                    ctx.stroke();
+                });
+
+                // 左側橋塔三角架與斜拉線
+                ctx.strokeStyle = '#8C8278';
+                ctx.lineWidth = 2.5;
+                ctx.lineJoin = 'miter';
+                ctx.beginPath();
+                ctx.moveTo(14, 58);
+                ctx.lineTo(14, 38);
+                ctx.lineTo(36, 58);
+                ctx.closePath();
+                ctx.stroke();
+
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(14, 46);
+                ctx.lineTo(36, 58);
+                ctx.stroke();
+
+                // 右側號誌燈柱與紅燈圓點
+                ctx.fillStyle = '#8C8278';
+                ctx.beginPath();
+                ctx.moveTo(80, 58);
+                ctx.lineTo(80, 42);
+                ctx.lineTo(85, 42);
+                ctx.lineTo(85, 46);
+                ctx.lineTo(82.5, 46);
+                ctx.lineTo(82.5, 58);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#D96B53';
+                ctx.beginPath();
+                ctx.arc(82.5, 37, 3.2, 0, Math.PI * 2);
+                ctx.fill();
+
+                // 軌道橋面
+                ctx.strokeStyle = '#5C544C';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(12, 58);
+                ctx.lineTo(89, 58);
+                ctx.stroke();
+
+                ctx.strokeStyle = '#B5A89E';
+                ctx.lineWidth = 1.2;
+                ctx.beginPath();
+                ctx.moveTo(12, 60);
+                ctx.lineTo(89, 60);
+                ctx.stroke();
+
+                // 紅、黃天空膠囊車廂與車窗
+                traceRoundRect(ctx, 31, 47, 18, 10, 4);
+                ctx.fillStyle = '#D96B53';
+                ctx.fill();
+
+                traceRoundRect(ctx, 52, 47, 18, 10, 4);
+                ctx.fillStyle = '#E6B84D';
+                ctx.fill();
+
+                traceRoundRect(ctx, 35, 50, 10, 4, 1);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fill();
+
+                traceRoundRect(ctx, 56, 50, 10, 4, 1);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fill();
+
+                // 四顆車輪
+                ctx.fillStyle = '#222222';
+                [36, 44, 57, 65].forEach(function (wx) {
+                    ctx.beginPath();
+                    ctx.arc(wx, 57.5, 1.5, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                return canvas.toDataURL('image/png');
+            }
+
+            try {
+                var head = document.head || document.getElementsByTagName('head')[0];
+                var touchPng = renderBusanIconPng(180, false);
+                var tabPng = renderBusanIconPng(180, true);
+
+                if (touchPng && head) {
+                    // 移除舊 placeholder 並重新插入 PNG apple-touch-icon（含 precomposed 相容）
+                    var oldTouch = document.getElementById('appleTouchIcon');
+                    if (oldTouch && oldTouch.parentNode) oldTouch.parentNode.removeChild(oldTouch);
+
+                    var touchLink = document.createElement('link');
+                    touchLink.id = 'appleTouchIcon';
+                    touchLink.rel = 'apple-touch-icon';
+                    touchLink.sizes = '180x180';
+                    touchLink.type = 'image/png';
+                    touchLink.href = touchPng;
+                    head.appendChild(touchLink);
+
+                    var preLink = document.createElement('link');
+                    preLink.rel = 'apple-touch-icon-precomposed';
+                    preLink.sizes = '180x180';
+                    preLink.type = 'image/png';
+                    preLink.href = touchPng;
+                    head.appendChild(preLink);
+                }
+
+                if (tabPng && head) {
+                    // 舊版 Safari 分頁 icon PNG 備援
+                    var pngIcon = document.createElement('link');
+                    pngIcon.rel = 'icon';
+                    pngIcon.type = 'image/png';
+                    pngIcon.sizes = '180x180';
+                    pngIcon.href = tabPng;
+                    head.appendChild(pngIcon);
+                }
+            } catch (err) {}
+        })();
+    </script>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
     <!-- GSAP & TextPlugin -->
